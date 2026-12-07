@@ -5,7 +5,7 @@
 # scripts/publish.sh (see docs/MAINTAINERS.md).  It
 #   1. checks that the Hugo version pinned in .hugo-version matches netlify.toml,
 #   2. installs exactly that Hugo (extended) via .github/actions/setup-hugo (checksum-verified),
-#   3. validates the people profiles (scripts/check_people.py),
+#   3. validates the people profiles (scripts/check_people.py) and news tags (scripts/check_posts.py),
 #   4. builds the site; the job fails on any Hugo error,
 #   5. lists Hugo warnings in the job summary,
 #   6. uploads the built `public/` folder as an artifact (kept 14 days).
@@ -77,6 +77,9 @@ jobs:
 
       - name: Validate people profiles
         run: python scripts/check_people.py
+
+      - name: Validate news tags
+        run: python scripts/check_posts.py
 
       - name: Build site
         env:

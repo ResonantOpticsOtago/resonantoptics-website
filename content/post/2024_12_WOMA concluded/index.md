@@ -9,8 +9,7 @@ image:
   preview_only: true
 summary: Successful 7th international workshop **WOMA 2024** here in Dunedin
   ...
-tags:
-- WOMA2024
+tags: [conferences]
 title: WOMA 2024 is over
 ---
 {{< figure src="WOMA2024.jpeg" title="" >}}

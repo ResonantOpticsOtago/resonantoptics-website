@@ -44,3 +44,8 @@ We were awarded $50,000 USD for one year to push ahead on a new design that we b
 We are working together with the [QIV group at the MPL](https://www.mpl.mpg.de/divisions/leuchs-division/research/qiv-group/) on studying the quantum properties of the emitted light from parametrically down converted light in a lithium niobate WGM resonator. A green pump photon splits into two highly tunable infra red photons and allows for heralded single photons of a single mode (2015):
 {{< cite page="/publication/fortsch-highly-2015/" view="inline" >}}  In order to determine the exact modal parameters we have devised a method to clearly identify each mode (2014):
 {{< cite page="/publication/schunk-identifying-2014/" view="inline" >}} 
+
+<!-- News posts tagged "transduction" (tags: data/news_tags.yaml). Options:
+     count="6" (0 = all) | view="list" or "cards" | columns="2" | title="Related news" (title="" for none).
+     Nothing is shown while no post carries the tag. -->
+{{< news tag="transduction" count="6" view="list" >}}

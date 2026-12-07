@@ -8,8 +8,7 @@ image:
   focal_point: ''
   preview_only: true
 summary: Harald gives an invited talk at CLEO ...
-tags:
-- CLEO
+tags: [conferences, frequency-combs]
 title: CLEO2024
 ---
 Harald gives an invited talk at CLEO in Charlotte, NC, USA. The topic is **Electro-optic (dual) frequency combs: getting towards visible results**

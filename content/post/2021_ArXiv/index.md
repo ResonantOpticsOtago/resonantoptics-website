@@ -8,7 +8,7 @@ image:
   focal_point: ''
   preview_only: true
 summary: Today we uploaded two of our manuscript to **arXiv** ...
-tags: []
+tags: [publications, frequency-combs]
 title: Two publication on arXiv
 ---
 {{< figure src="featured.png" title="" >}}

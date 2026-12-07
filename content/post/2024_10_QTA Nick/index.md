@@ -8,8 +8,7 @@ image:
   focal_point: ''
   preview_only: true
 summary: Nick has been awarded a QTA startup Project...
-tags: 
-  - QTA
+tags: [funding, transduction]
 title: QTA Startup Project on Microwave transduction
 ---
 We are excited Nick will receive funding from the new Quantum Technology Aotearoa (QTA) program. He will be working on microwave to optical transduction. See our [Projects](../../projects/nonlinear-and-quantum-optics/) 

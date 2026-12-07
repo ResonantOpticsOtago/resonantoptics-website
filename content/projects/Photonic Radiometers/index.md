@@ -47,3 +47,8 @@ We will develop and build a new class of radiometers that converts low-energy mi
 This is based on our previous idea of nonlinear frequency conversion. Whispering gallery mode resonators allow the tight confinement of both THz and optical radiation. With high quality confinement, the electro-magnetic field strength can get large enough that within a nonlinear material both wavelength can interact. We have proposed to use such a triple resonant system for sensitive detection of microwave and THz radiation [Phys. Rev. A. (2009)]({{< ref "../publication/strekalov-microwave-2009" >}}). We have furthermore shown theoretically and experimentally that the sensitivity can be so high that such systems could be used to detect the cosmic microwave background or be used for studying the temperature in the upper atmosphere [Optica (2018)]({{< ref "../publication/santamaria-botello-sensitivity-2018" >}}).
 
 We have recently demonstrated the nonlinear optical upconversion of multiple THz channels at frequencies of interest for atmospheric gas monitoring. [Optics Express (2025)](../../publication/suresh-multichannel-2025)
+
+<!-- News posts tagged "radiometer" (tags: data/news_tags.yaml). Options:
+     count="6" (0 = all) | view="list" or "cards" | columns="2" | title="Related news" (title="" for none).
+     Nothing is shown while no post carries the tag. -->
+{{< news tag="radiometer" count="6" view="list" >}}

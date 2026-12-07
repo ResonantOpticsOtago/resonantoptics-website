@@ -1,0 +1,26 @@
+# Controlled vocabulary for news posts (content/post/*/index.md, field `tags:`).
+# scripts/check_posts.py enforces it in the build check:
+#   - every post carries exactly ONE type tag,
+#   - plus zero or more topic tags,
+#   - and no other tags.
+# To add a tag: add it here; for a type tag also add a button in
+# content/post/_index.md; for a topic tag put the `news` shortcode on the
+# project page it belongs to.
+
+# What kind of news it is. These are the filter buttons on the News page.
+types:
+  funding: Grants and fellowships awarded
+  publications: Papers, preprints, editor's picks
+  conferences: Conferences, workshops, seminars and talks
+  awards: Personal honours and appointments
+  group: People, visitors, open positions, field and lab work
+  outreach: Media and work for a general audience
+
+# What it is about. Shown as "Related news" on the matching project page.
+topics:
+  frequency-combs: content/projects/Optical Frequency Combs
+  transduction: content/projects/Nonlinear and Quantum Optics
+  radiometer: content/projects/Photonic Radiometers
+  thz: content/projects/THzDomain
+  magnonics: content/projects/Magnon Polaritons
+  sensing: content/projects/Linear - Sensing

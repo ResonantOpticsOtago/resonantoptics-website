@@ -66,12 +66,12 @@ def front_matter(path: Path) -> dict:
 def allowed_groups() -> list[str]:
     """The groups shown on the People page, in display order."""
     for section in front_matter(PEOPLE_PAGE).get("sections", []):
-        if section.get("block") == "team-showcase":
+        if section.get("block") in ("people", "team-showcase"):
             groups = []
             for g in section.get("content", {}).get("user_groups", []):
                 groups.append(g["name"] if isinstance(g, dict) else str(g))
             return groups
-    report("warning", PEOPLE_PAGE, "no 'team-showcase' block found; group names cannot be validated")
+    report("warning", PEOPLE_PAGE, "no 'people' or 'team-showcase' block found; group names cannot be validated")
     return []
 
 

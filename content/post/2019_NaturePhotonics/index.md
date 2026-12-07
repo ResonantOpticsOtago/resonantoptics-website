@@ -9,7 +9,7 @@ image:
   preview_only: true
 summary: Today our article on generating on *Tunable parametric oscillations* has
   been published in **Nature Photonics** ...
-tags: []
+tags: [publications, frequency-combs]
 title: Parametric oscillations published in Nature Photonics
 ---
 {{< figure src="NaturePhotonicsArticle.png" title="" >}}

@@ -45,7 +45,7 @@ date: '2026-10-15'
 summary: One or two sentences shown in the news list.
 authors:
   - harald-g.-l.-schwefel      # identifiers = folder names in content/authors/
-tags: []
+tags: [conferences]             # one type tag, optional topic tags; see "Tags on news items"
 image:
   preview_only: true          # true: featured.jpg is used only as thumbnail
 ---
@@ -65,6 +65,36 @@ Rules that bite:
   that day.
 - Image file names are case-sensitive (`Featured.JPG` is not `featured.jpg`).
 - Keep images under about 1 MB; the site does not need print resolution.
+
+## Tags on news items
+
+Tags are a fixed list (`data/news_tags.yaml`); the build check rejects
+anything else. Each post gets **exactly one type tag** and, where it clearly
+applies, one or more **topic tags**:
+
+| Type tag (one per post) | Use for |
+|---|---|
+| `funding` | grants and fellowships awarded |
+| `publications` | papers, preprints, editor's picks |
+| `conferences` | conferences, workshops, seminars, talks |
+| `awards` | personal honours and appointments |
+| `group` | people, visitors, open positions, field and lab work |
+| `outreach` | media and work for a general audience |
+
+| Topic tag (optional) | Appears under project |
+|---|---|
+| `frequency-combs` | Optical Frequency Combs |
+| `transduction` | Nonlinear and Quantum Optics |
+| `radiometer` | Photonic Radiometers |
+| `thz` | THz Domain |
+| `magnonics` | non-Hermitian Physics and Magnons |
+| `sensing` | Sensing |
+
+Example: `tags: [funding, radiometer]`. The type tag decides under which
+button the post appears on the News page; a topic tag adds it to the
+"Related news" list at the bottom of that project's page. Names of funders
+and conferences are not tags: they belong in the title, and the site search
+finds them.
 
 ## Editing your profile
 

@@ -9,8 +9,7 @@ image:
   preview_only: true
 summary: Dr Mallika Suresh starts her **Agnes Blackie Fellowship** ...
   ...
-tags:
-- Mallika Suresh
+tags: [funding]
 title: Agnes Blackie Fellowship
 ---
 {{< figure src="featured.png" title="" >}}

@@ -8,7 +8,7 @@ image:
   focal_point: ''
   preview_only: true
 summary: Kākāpō and photonics ...
-tags:
+tags: [publications]
 title: Kākāpō and photonics
 ---
 We helped a bit with looking at the spectrum of light influenced by the feathers of the amazing Kākāpō. [**The genetic basis of the kākāpō structural color polymorphism suggests balancing selection by an extinct apex predator**](../../publication/urban-genetic-2024/)

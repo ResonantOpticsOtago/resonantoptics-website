@@ -8,7 +8,7 @@ image:
   focal_point: ''
   preview_only: true
 summary: We hit the cover on **Advanced Optical Materials** ...
-tags: []
+tags: [publications]
 title: A new Ti:Sapphire Laser
 ---
 {{< figure src="featured.png" title="" >}}

@@ -8,8 +8,7 @@ image:
   focal_point: ''
   preview_only: true
 summary: Harald gives an invited talk at Photonics West ...
-tags:
-- Photonics West
+tags: [conferences, frequency-combs]
 title: Photonics West 2024
 ---
 Harald gives an invited talk at Photonics West in San Francisco, CA, USA. The topic is **Electro-optic (dual) frequency combs: getting towards visible results**

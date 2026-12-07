@@ -51,3 +51,8 @@ Further publications
 -  [N. J. Lambert, J. A. Haigh, S. Langenfeld, A. C. Doherty, and A. J. Ferguson, "Cavity-mediated coherent coupling of magnetic moments," Phys. Rev. A 93, 021803 (2016).](https://link.aps.org/doi/10.1103/PhysRevB.101.214414)
 
 -  [N. J. Lambert, J. A. Haigh, and A. J. Ferguson, "Identification of spin wave modes in yttrium iron garnet strongly coupled to a co-axial cavity," Journal of Applied Physics 117, 053910 (2015).](https://aip.scitation.org/doi/full/10.1063/1.4907694)
+
+<!-- News posts tagged "magnonics" (tags: data/news_tags.yaml). Options:
+     count="6" (0 = all) | view="list" or "cards" | columns="2" | title="Related news" (title="" for none).
+     Nothing is shown while no post carries the tag. -->
+{{< news tag="magnonics" count="6" view="list" >}}

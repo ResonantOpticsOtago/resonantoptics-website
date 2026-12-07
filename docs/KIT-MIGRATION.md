@@ -64,6 +64,11 @@ nothing of the theme is copied or shadowed. Added here (all in `layouts/`):
 - `_partials/hbx/blocks/author-details/block.html` — "Interests" and
   "Education" as simple lists on profile pages (the Kit's
   `resume-biography-3` shows them in a larger timeline style).
+- `_shortcodes/news.html` — shortcode `news tag="…"`: a fixed-filter list of
+  news posts with one tag, used at the bottom of each project page.
+- `data/news_tags.yaml` + `scripts/check_posts.py` — the tag vocabulary for
+  news posts and its check in CI (one type tag per post, topic tags optional,
+  News page buttons equal to the type tags).
 - `assets/css/custom.css` — the Kit loads this file after its own CSS: a
   darker green in the light theme, and the author box under publications
   limited to three lines of biography. Both documented in the file.
