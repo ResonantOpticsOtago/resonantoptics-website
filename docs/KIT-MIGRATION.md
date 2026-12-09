@@ -68,6 +68,9 @@ nothing of the theme is copied or shadowed. Added here (all in `layouts/`):
   (the Kit's `card` view) with a date label on each card and filter buttons
   by type tag; a button can be linked to (`/post/#funding`). Replaces the
   Kit's `portfolio` block there, which cannot show dates.
+- Drafts: Netlify builds with `--buildDrafts` (see `netlify.toml`), so posts
+  with `draft: true` appear on the preview only; `publish.sh` and CI build
+  without drafts. The `news-list` block labels them "Draft".
 - `_shortcodes/news.html` — shortcode `news tag="…"`: a fixed-filter list of
   news posts with one tag, used at the bottom of each project page.
 - `data/news_tags.yaml` + `scripts/check_posts.py` — the tag vocabulary for

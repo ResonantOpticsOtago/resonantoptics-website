@@ -56,6 +56,12 @@ Text of the news item in Markdown. Paragraphs are separated by blank lines.
 {{< figure src="featured.jpg" title="Optional caption" >}}
 ```
 
+**Drafts.** Add `draft: true` to the front matter while a post is not ready.
+A draft appears on the preview site (marked "Draft" on the News page) and is
+left out of the published site, whatever branch it is on. Remove the line or
+set `draft: false` to publish. Locally, `hugo server --buildDrafts` shows
+drafts.
+
 Rules that bite:
 
 - A title containing a colon must be in quotes: `title: 'Result: it works'`.

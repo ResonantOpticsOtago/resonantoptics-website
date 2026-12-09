@@ -92,6 +92,9 @@
           {{ $item.Date | time.Format $date_format }}
         </time>
         {{ end }}
+        {{ if $item.Draft }}
+        <span class="absolute top-3 right-3 z-10 pointer-events-none rounded-full bg-amber-500 px-2.5 py-1 text-xs font-semibold text-black">Draft</span>
+        {{ end }}
         {{ partial "views/card" (dict "page" $page "item" $item "index" $i "config" $card_config) }}
       </div>
     {{ end }}

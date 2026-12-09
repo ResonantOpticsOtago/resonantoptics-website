@@ -4,10 +4,12 @@
 #   - Node is needed for Tailwind CSS and the Pagefind search index
 #   - HUGO_ENVIRONMENT=preview loads config/preview/ on top of config/_default/
 #     (edit links on posts); the published site uses "production"
+#   - --buildDrafts: posts with `draft: true` appear on the preview (with a
+#     "Draft" label on the News page) and never on the published site
 #   - Do not enable HUGO_ENABLEGITINFO here (shallow clones date every page today)
 
 [build]
-  command = "npm ci --no-audit --no-fund && hugo --gc --minify -b $URL && npx pagefind --site public"
+  command = "npm ci --no-audit --no-fund && hugo --gc --minify --buildDrafts -b $URL && npx pagefind --site public"
   publish = "public"
 
 [build.environment]
@@ -16,10 +18,10 @@
   NODE_VERSION = "22"
 
 [context.deploy-preview]
-  command = "npm ci --no-audit --no-fund && hugo --gc --minify --buildFuture -b $DEPLOY_PRIME_URL && npx pagefind --site public"
+  command = "npm ci --no-audit --no-fund && hugo --gc --minify --buildDrafts --buildFuture -b $DEPLOY_PRIME_URL && npx pagefind --site public"
 
 [context.branch-deploy]
-  command = "npm ci --no-audit --no-fund && hugo --gc --minify -b $DEPLOY_PRIME_URL && npx pagefind --site public"
+  command = "npm ci --no-audit --no-fund && hugo --gc --minify --buildDrafts -b $DEPLOY_PRIME_URL && npx pagefind --site public"
 
 [[plugins]]
   package = "netlify-plugin-hugo-cache-resources"

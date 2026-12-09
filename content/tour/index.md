@@ -12,7 +12,7 @@ sections:
       text: Take a look at what we're working on…
       media:
         src: Group2025.jpg
-        alt: The Resonant Optics group in 2025
+        alt: The Resonant Optics group in June 2026
       primary_action:
         text: Join us
         url: /contact/
@@ -52,19 +52,52 @@ sections:
       columns: 3
       lightbox: true
       caption_position: overlay
-  # Group photos (Group2023.jpg and Group2025.jpg are in assets/media/).
-  # Alternatives: `layout: masonry | grid | carousel`, `columns: 1 | 2 | 3`,
-  # `lightbox: true | false`, `caption_position: overlay | below`.
+  # Group photos, newest first. The files are in assets/media/ and named
+  # "<year> - <month> - ...". To add one: copy the photo there and add three
+  # lines here. Layout alternatives: `layout: masonry | grid | carousel`,
+  # `columns: 1 | 2 | 3`, `lightbox: true | false`,
+  # `caption_position: overlay | below`.
   - block: gallery
     content:
       title: Group photos
       items:
-        - src: Group2025.jpg
-          title: The group in 2025
-          caption: Resonant Optics group, 2025
-        - src: Group2023.jpg
-          title: The group in 2023
-          caption: Resonant Optics group, 2023
+        - src: "2026 - Sept Group Photo.jpeg"
+          title: The group in September 2026
+          caption: Resonant Optics group, September 2026
+        - src: "2026 - June Group Photo.jpg"
+          title: The group in June 2026
+          caption: Resonant Optics group, June 2026
+        - src: "2024 - Aug Group.jpeg"
+          title: The group in August 2024
+          caption: Resonant Optics group, August 2024
+        - src: "2023 - Jun - Group Photo.jpg"
+          title: The group in June 2023
+          caption: Resonant Optics group, June 2023
+        - src: "2021 - Nov - Group Photo.jpeg"
+          title: The group in November 2021
+          caption: Resonant Optics group, November 2021
+        - src: "2020 - Nov - Group2020.jpg"
+          title: The group in November 2020
+          caption: Resonant Optics group, November 2020
+        - src: "2018 - Aug - Group Photo.JPG"
+          title: The group in August 2018
+          caption: Resonant Optics group, August 2018
+        - src: "2016 - Oct - Group DSCF9386.JPG"
+          title: The group in October 2016
+          caption: Resonant Optics group, October 2016
+        - src: "2014 - June - Group DSC_7752.JPG"
+          title: The group in June 2014
+          caption: Resonant Optics group, Max Planck Institute for the Science of Light, Erlangen, Germany, June 2014
+        # Near-duplicates of photos above, left out; uncomment to show them:
+        # - src: "2014 - Group - DSC_7724.JPG"
+        #   title: The group in 2014
+        #   caption: Resonant Optics group, 2014
+        # - src: "2016 - Oct - Group DSCF9389.JPG"
+        #   title: The group in October 2016
+        #   caption: Resonant Optics group, October 2016
+        # - src: "2018 - Aug - Group2018-Aug.JPG"
+        #   title: The group in August 2018
+        #   caption: Resonant Optics group, August 2018
     design:
       layout: carousel
       columns: 2
