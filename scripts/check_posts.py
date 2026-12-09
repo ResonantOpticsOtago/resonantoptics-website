@@ -75,7 +75,7 @@ def main() -> int:
     listing = POSTS / "_index.md"
     fm = front_matter(listing) or {}
     for section in fm.get("sections") or []:
-        if section.get("block") == "portfolio":
+        if section.get("block") in ("news-list", "portfolio"):
             buttons = [str(b.get("tag")) for b in (section.get("content") or {}).get("buttons") or [] if b.get("tag") != "*"]
             if sorted(buttons) != sorted(types):
                 report(listing, f"filter buttons {buttons} do not match the type tags {types} in data/news_tags.yaml")

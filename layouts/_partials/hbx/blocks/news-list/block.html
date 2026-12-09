@@ -1,0 +1,146 @@
+{{/*
+  Custom block "news-list" (this site, not part of HugoBlox Kit): all news
+  posts as picture cards with the date on each card, and filter buttons by
+  tag on top. The card itself is the Kit's `card` view, so it looks like the
+  cards on the rest of the site.
+
+  content:
+    title, text          optional heading and intro (Markdown)
+    folders              content folders to list, default [post]
+    count                how many posts, newest first; 0 (default) = all
+    buttons              list of {name, tag}; tag '*' = all posts. The tags are
+                         the type tags of data/news_tags.yaml
+                         (scripts/check_posts.py checks that they match).
+                         Without buttons the list is shown unfiltered.
+    default_button_index which button is active on arrival, default 0
+  design:
+    columns              1 | 2 | 3 (default) | 4 cards per row on a wide screen
+    date_position        badge (default: label on the picture, visible on
+                         every screen size) | footer (the Kit's own place,
+                         next to the author; hidden on phones) | both | none
+    show_counts          true (default) | false   number of posts on each button
+    fill_image           true (default) | false   false shows the whole picture
+    show_read_time       false (default) | true
+    show_read_more       false (default) | true
+
+  A button can be linked to directly: /post/#funding opens the page with the
+  "funding" button active.
+*/}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $content := $block.content | default dict }}
+{{ $design := $block.design | default dict }}
+
+{{ $columns := printf "%d" (partial "functions/coerce_int" (dict "value" (index $design "columns") "default" 3 "min" 1 "max" 4)) }}
+{{ $date_position := lower ((index $design "date_position") | default "badge") }}
+{{ $show_counts := partial "functions/coerce_bool" (dict "value" (index $design "show_counts") "default" true) }}
+{{ $fill_image := partial "functions/coerce_bool" (dict "value" (index $design "fill_image") "default" true) }}
+{{ $show_read_time := partial "functions/coerce_bool" (dict "value" (index $design "show_read_time") "default" false) }}
+{{ $show_read_more := partial "functions/coerce_bool" (dict "value" (index $design "show_read_more") "default" false) }}
+{{ $badge := in (slice "badge" "both") $date_position }}
+{{ $footer_date := in (slice "footer" "both") $date_position }}
+{{ $date_format := site.Params.hugoblox.locale.date_format | default "Jan 2, 2006" }}
+
+{{ $folders := (index $content "folders") | default (slice "post") }}
+{{ if eq (printf "%T" $folders) "string" }}{{ $folders = slice $folders }}{{ end }}
+{{ $items := where site.RegularPages "Section" "in" $folders }}
+{{ $items = $items.ByDate.Reverse }}
+{{ $count := partial "functions/coerce_int" (dict "value" (index $content "count") "default" 0 "min" 0) }}
+{{ if gt $count 0 }}{{ $items = first $count $items }}{{ end }}
+
+{{ $buttons := slice }}
+{{ with index $content "buttons" }}{{ if reflect.IsSlice . }}{{ $buttons = . }}{{ end }}{{ end }}
+{{ $default_idx := partial "functions/coerce_int" (dict "value" (index $content "default_button_index") "default" 0 "min" 0) }}
+{{ if ge $default_idx (len $buttons) }}{{ $default_idx = 0 }}{{ end }}
+
+{{ $grid := dict
+  "1" "grid grid-cols-1 gap-8 max-w-[65ch] mx-auto"
+  "2" "grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto"
+  "3" "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto"
+  "4" "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 max-w-7xl mx-auto"
+}}
+{{ $uid := printf "newslist-%s" (substr (md5 (printf "%v%v" $folders $page.RelPermalink)) 0 6) }}
+{{ $card_config := dict "fill_image" $fill_image "show_date" $footer_date "show_read_time" $show_read_time "show_read_more" $show_read_more }}
+
+<div class="container mx-auto px-4 py-10" id="{{ $uid }}">
+  {{ with index $content "title" }}<h1 class="text-3xl md:text-4xl font-bold text-center mb-3">{{ . | markdownify }}</h1>{{ end }}
+  {{ with index $content "text" }}<div class="prose dark:prose-invert max-w-3xl mx-auto text-center mb-6">{{ . | markdownify }}</div>{{ end }}
+
+  {{ if gt (len $buttons) 1 }}
+  <div class="flex flex-wrap justify-center gap-2 mt-6 mb-10" role="group" aria-label="Filter news">
+    {{ range $i, $b := $buttons }}
+      {{ $tag := lower (strings.TrimSpace (printf "%v" ((index $b "tag") | default "*"))) }}
+      {{ $n := len $items }}
+      {{ if ne $tag "*" }}{{ $n = len (where $items "Params.tags" "intersect" (slice $tag)) }}{{ end }}
+      {{ $active := eq $i $default_idx }}
+      <button type="button" data-tag="{{ $tag }}" aria-pressed="{{ $active }}"
+        class="newslist-btn rounded-full border px-4 py-1.5 text-sm font-medium transition-colors cursor-pointer {{ if $active }}bg-primary-600 border-primary-600 text-white{{ else }}border-gray-300 dark:border-gray-700 hover:border-primary-500{{ end }}">
+        {{ index $b "name" | default (title $tag) }}{{ if $show_counts }} <span class="opacity-70">({{ $n }})</span>{{ end }}
+      </button>
+    {{ end }}
+  </div>
+  {{ end }}
+
+  <div class="newslist-items {{ index $grid $columns }}">
+    {{ range $i, $item := $items }}
+      {{ $tags := slice }}
+      {{ range ($item.Params.tags | default slice) }}{{ $tags = $tags | append (lower (printf "%v" .)) }}{{ end }}
+      <div class="newslist-item relative" data-tags="{{ delimit $tags " " }}">
+        {{ if $badge }}
+        <time datetime="{{ $item.Date.Format "2006-01-02" }}"
+          class="absolute top-3 left-3 z-10 pointer-events-none rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
+          {{ $item.Date | time.Format $date_format }}
+        </time>
+        {{ end }}
+        {{ partial "views/card" (dict "page" $page "item" $item "index" $i "config" $card_config) }}
+      </div>
+    {{ end }}
+  </div>
+  <p class="newslist-empty text-center text-gray-500 py-10" style="display:none">No news in this category yet.</p>
+</div>
+
+{{ if gt (len $buttons) 1 }}
+<script>
+(function () {
+  var root = document.getElementById({{ $uid }});
+  if (!root) return;
+  var buttons = Array.prototype.slice.call(root.querySelectorAll('.newslist-btn'));
+  var items = Array.prototype.slice.call(root.querySelectorAll('.newslist-item'));
+  var empty = root.querySelector('.newslist-empty');
+  var ON = ['bg-primary-600', 'border-primary-600', 'text-white'];
+  var OFF = ['border-gray-300', 'dark:border-gray-700', 'hover:border-primary-500'];
+  function show(tag, setHash) {
+    var known = buttons.some(function (b) { return b.dataset.tag === tag; });
+    if (!known) return false;
+    var shown = 0;
+    items.forEach(function (el) {
+      var ok = tag === '*' || (' ' + el.dataset.tags + ' ').indexOf(' ' + tag + ' ') !== -1;
+      el.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    buttons.forEach(function (b) {
+      var on = b.dataset.tag === tag;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      ON.forEach(function (c) { b.classList.toggle(c, on); });
+      OFF.forEach(function (c) { b.classList.toggle(c, !on); });
+    });
+    empty.style.display = shown ? 'none' : '';
+    if (setHash && history.replaceState) {
+      history.replaceState(null, '', tag === '*' ? location.pathname + location.search : '#' + tag);
+    }
+    return true;
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { show(b.dataset.tag, true); });
+  });
+  function fromHash() {
+    var h = decodeURIComponent(location.hash.replace(/^#/, '')).toLowerCase();
+    if (h) show(h, false);
+  }
+  window.addEventListener('hashchange', fromHash);
+  var start = buttons.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0];
+  if (start && start.dataset.tag !== '*') show(start.dataset.tag, false);
+  fromHash();
+})();
+</script>
+{{ end }}

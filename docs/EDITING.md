@@ -90,7 +90,7 @@ applies, one or more **topic tags**:
 | `magnonics` | non-Hermitian Physics and Magnons |
 | `sensing` | Sensing |
 
-Example: `tags: [funding, radiometer]`. The type tag decides under which
+Example: `tags: [funding, radiometer]`. The date on a news card is the post's `date:`. The type tag decides under which
 button the post appears on the News page; a topic tag adds it to the
 "Related news" list at the bottom of that project's page. Names of funders
 and conferences are not tags: they belong in the title, and the site search

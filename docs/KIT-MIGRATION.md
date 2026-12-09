@@ -64,6 +64,10 @@ nothing of the theme is copied or shadowed. Added here (all in `layouts/`):
 - `_partials/hbx/blocks/author-details/block.html` — "Interests" and
   "Education" as simple lists on profile pages (the Kit's
   `resume-biography-3` shows them in a larger timeline style).
+- `_partials/hbx/blocks/news-list/block.html` — the News page: picture cards
+  (the Kit's `card` view) with a date label on each card and filter buttons
+  by type tag; a button can be linked to (`/post/#funding`). Replaces the
+  Kit's `portfolio` block there, which cannot show dates.
 - `_shortcodes/news.html` — shortcode `news tag="…"`: a fixed-filter list of
   news posts with one tag, used at the bottom of each project page.
 - `data/news_tags.yaml` + `scripts/check_posts.py` — the tag vocabulary for
