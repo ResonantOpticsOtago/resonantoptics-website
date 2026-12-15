@@ -4,7 +4,7 @@ draft: false
 external_link: ''
 image:
   caption: ''
-  focal_point: Right
+  focal_point: Left
   preview_only: true
 slides: ''
 summary: Ray chaos in deformed microcavities decides where the light comes out.
