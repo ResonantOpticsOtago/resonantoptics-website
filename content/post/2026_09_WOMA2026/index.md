@@ -16,7 +16,7 @@ Harald gave an invited talk at [WOMA 2026](https://woma2026.org/) *Microwave to 
 
 WOMA is the meeting of our own community. The series covers optical microcavities from wave chaos in deformed resonators to whispering gallery mode sensors, microcombs and quantum optics, in a week-long workshop (see the [programme](https://woma2026.org/company-advanced/program/)).
 
-We had the pleasure of hosting the [7th WOMA in Dunedin](/post/2024_12_woma-concluded/) in 2024, so this was the hand-over to our colleagues in Korea.
+We had the pleasure of hosting the [7th WOMA in Dunedin](/post/2024_12_woma_concluded/) in 2024, so this was the hand-over to our colleagues in Korea.
 
 ![Yale get together](Yale_Alumni.jpeg "It is great to see the Yale alumni group: Stefan Rotter, Andrew Wing on Poon, Wenjie Wan, Li Ge, Doug Stone & Harald ")
 

@@ -10,6 +10,8 @@ publication_types:
 - chapter
 publication:
   name: Progress in Optics
+tags:
+- wave-chaos
 links:
 - name: URL
   url: http://www.sciencedirect.com/science/article/pii/S007966380547002X

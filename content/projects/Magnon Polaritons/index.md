@@ -52,6 +52,13 @@ Further publications
 
 -  [N. J. Lambert, J. A. Haigh, and A. J. Ferguson, "Identification of spin wave modes in yttrium iron garnet strongly coupled to a co-axial cavity," Journal of Applied Physics 117, 053910 (2015).](https://aip.scitation.org/doi/full/10.1063/1.4907694)
 
+<!-- Publications tagged "magnonics" (topic tags: data/news_tags.yaml; set per paper in
+     content/publication/<key>/index.md or as a tag in Zotero). Options:
+     count="10" (0 = all, default) | view="citation" (default), "card" or "date-title-summary" |
+     sort="newest" or "oldest" | featured="first" or "only" | title="Publications" (title="" for none).
+     To show the publications below the news, move this shortcode under the news one. -->
+{{< pubs tag="magnonics" >}}
+
 <!-- News posts tagged "magnonics" (tags: data/news_tags.yaml). Options:
      count="6" (0 = all) | view="list" or "cards" | columns="2" | title="Related news" (title="" for none).
      Nothing is shown while no post carries the tag. -->

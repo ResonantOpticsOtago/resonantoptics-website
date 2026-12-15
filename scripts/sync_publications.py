@@ -12,6 +12,9 @@ below the front matter.  The script merges the two:
   3. for every entry, write content/publication/<key>/index.md with the fresh
      bibliographic fields plus the curated fields and body text taken from the
      existing file (if any), and refresh cite.bib;
+     `tags` are special: only topic tags from data/news_tags.yaml are kept.
+     A topic tag set in Zotero or by hand in index.md survives; publisher
+     keywords ("Optical resonators", "Q factor", ...) are dropped;
   4. remove folders that are no longer in the library, but only if they contain
      nothing except the generated index.md and cite.bib; folders with extra
      files (images, PDFs) are kept and reported.
@@ -51,7 +54,9 @@ except ImportError:  # pragma: no cover
 ROOT = Path(__file__).resolve().parent.parent
 PUB_DIR = ROOT / "content" / "publication"
 KIT_SITE = False  # set in main(): True when the site runs on HugoBlox Kit
+TOPICS: list[str] = []  # set in main(): topic tags allowed on publications
 BIB_FILE = ROOT / "publications.bib"
+VOCAB_FILE = ROOT / "data" / "news_tags.yaml"
 API = "https://api.zotero.org"
 GROUP_ID = "6718035"  # https://www.zotero.org/groups/6718035/
 
@@ -360,8 +365,31 @@ def to_kit_shape(fm: dict) -> dict:
     return fm
 
 
+def load_topics() -> list[str]:
+    """Topic tags allowed on publications (data/news_tags.yaml, `topics`), in file order."""
+    try:
+        vocab = yaml.safe_load(VOCAB_FILE.read_text(encoding="utf-8")) or {}
+    except Exception:  # noqa: BLE001
+        return []
+    return [str(t) for t in (vocab.get("topics") or {})]
+
+
+def topic_tags(generated: dict, old: dict | None, topics: list[str]) -> list[str]:
+    """Topic tags of a publication: those set in Zotero plus those set by hand in
+    the existing index.md. Only exact vocabulary tags count (e.g. `thz`,
+    `frequency-combs`), so a publisher keyword such as "Frequency combs" does
+    not tag a paper by accident. To remove a topic, remove it in both places."""
+    have = {str(t).strip() for src in (generated, old or {}) for t in (src.get("tags") or [])}
+    return [t for t in topics if t in have]
+
+
 def merge(generated: dict, old: dict | None) -> dict:
     fm = {k: v for k, v in generated.items() if k not in EPHEMERAL_KEYS}
+    tags = topic_tags(generated, old, TOPICS)
+    if tags:
+        fm["tags"] = tags
+    else:
+        fm.pop("tags", None)
     # `featured` used to be expressed as an extra entry in publication_types.
     types = [t for t in (fm.get("publication_types") or []) if t != "featured"]
     fm["publication_types"] = types
@@ -434,8 +462,9 @@ def main() -> int:
 
     if not PUB_DIR.is_dir():
         sys.exit(f"{PUB_DIR} not found; run from the repository")
-    global KIT_SITE
+    global KIT_SITE, TOPICS
     KIT_SITE = site_uses_kit()
+    TOPICS = load_topics()
     print("publication front matter shape:", "HugoBlox Kit (structured)" if KIT_SITE else "legacy (Bootstrap theme)")
 
     raw = args.bib.read_text(encoding="utf-8") if args.bib else fetch_bibtex(

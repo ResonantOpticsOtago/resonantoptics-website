@@ -13,8 +13,7 @@ hugoblox:
     doi: 10.1038/s41377-021-00656-w
 abstract: The intra-cavity electro-magnetic field distribution in a microdisk resonator can be visualised by inducing a phase shift via a scanning probe beam.
 tags:
-- Microresonators
-- Scanning probe microscopy
+- wave-chaos
 links:
 - name: URL
   url: https://www.nature.com/articles/s41377-021-00656-w

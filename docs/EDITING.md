@@ -91,16 +91,37 @@ applies, one or more **topic tags**:
 |---|---|
 | `frequency-combs` | Optical Frequency Combs |
 | `transduction` | Nonlinear and Quantum Optics |
+| `nonlinear-optics` | Nonlinear and Quantum Optics |
 | `radiometer` | Photonic Radiometers |
 | `thz` | THz Domain |
 | `magnonics` | non-Hermitian Physics and Magnons |
 | `sensing` | Sensing |
+| `wave-chaos` | Wave Chaos |
+| `resonator-physics` | (no project page; modes, coupling, fabrication, materials, wave chaos) |
 
 Example: `tags: [funding, radiometer]`. The date on a news card is the post's `date:`. The type tag decides under which
 button the post appears on the News page; a topic tag adds it to the
 "Related news" list at the bottom of that project's page. Names of funders
 and conferences are not tags: they belong in the title, and the site search
 finds them.
+
+### Topics on publications
+
+Publications use the **same topic tags** (no type tag). A topic puts the paper
+in the "Publications" list of that project's page and under the topic button
+on the Publications page (`/publication/#thz` links straight to one topic).
+A paper may have several topics, or none.
+
+Set the topic in either place:
+
+- in **Zotero**: add the tag exactly as written above (for example `thz`) to
+  the item; the weekly sync copies it over, or
+- on **GitHub**: edit `content/publication/<key>/index.md` and add
+  `tags: [thz, radiometer]`.
+
+The sync keeps topic tags from both places and drops everything else
+(publisher keywords such as "Optical resonators"). To remove a topic, remove
+it in both places.
 
 ## Editing your profile
 

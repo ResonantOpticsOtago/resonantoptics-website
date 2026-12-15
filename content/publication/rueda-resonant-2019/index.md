@@ -15,6 +15,8 @@ hugoblox:
   ids:
     doi: 10.1038/s41586-019-1110-x
 abstract: A low-power, fixed microwave signal in combination with an optical-pump signal generates an optical frequency comb that spans the whole wavelength range of the telecommunications C-band, with possible applications ranging from spectroscopy to optical communications.
+tags:
+- frequency-combs
 links:
 - name: URL
   url: https://www.nature.com/articles/s41586-019-1110-x

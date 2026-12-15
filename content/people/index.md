@@ -14,7 +14,9 @@ sections:
       user_groups:
         - Principal Investigators
         - Researchers
+        - Laboratory Technician
         - PhD Students
+        - Students              # MSc, Honours and summer students; the `role` under the name says which
         - Visitors
         - Alumni
       sort_by: name_family        # or: weight | graduation_year
@@ -33,7 +35,9 @@ sections:
   #     user_groups:
   #       - Principal Investigators
   #       - Researchers
+  #       - Laboratory Technician
   #       - PhD Students
+  #       - Students
   #       - Visitors
   #       - Alumni
   #     sort_by: name_family

@@ -17,6 +17,7 @@ sections:
       view: citation              # citation | card | date-title-summary
       show_search: true
       show_filters: true          # buttons per publication type
+      show_topics: true           # buttons per topic (tags: data/news_tags.yaml); link to one with /publication/#thz
       show_sort: true             # newest / oldest / title
 
 # Plain list alternative (remove `type: landing` and `sections` above):

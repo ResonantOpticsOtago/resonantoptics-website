@@ -1,0 +1,24 @@
+schema: hugoblox/author/v1
+slug: dani-haverkamp
+name:
+  display: Dani Haverkamp
+  given: Dani
+  family: Haverkamp
+role: PhD Student
+bio: Dani Haverkamp is a PhD Student in the Physics Department of the University of Otago. She joined the group in September 2026 after a master's degree in applied physics at Northern Arizona University.
+affiliations:
+- name: Department of Physics, University of Otago
+links: []
+interests:
+- Resonant Optics
+education:
+- degree: MSc Applied Physics
+  institution: Northern Arizona University, USA
+  start: '2019-01-01'
+  end: '2021-12-31'
+- degree: BSc Physics
+  institution: Weber State University, USA
+  start: '2015-01-01'
+  end: '2019-12-31'
+user_groups:
+- PhD Students

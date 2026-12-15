@@ -7,7 +7,8 @@ news" on the project pages). Rules:
 
   - every post has exactly one type tag,
   - any other tag must be a topic tag,
-  - the buttons in content/post/_index.md are exactly the type tags.
+  - the buttons in content/post/_index.md are exactly the type tags,
+  - publications (content/publication/) carry topic tags only (or none).
 
 Run from the repository root (needs PyYAML):  python3 scripts/check_posts.py
 Exit status 1 = at least one error. Messages use the GitHub Actions
@@ -27,6 +28,7 @@ except ImportError:  # pragma: no cover
 
 ROOT = Path(__file__).resolve().parent.parent
 POSTS = ROOT / "content" / "post"
+PUBS = ROOT / "content" / "publication"
 VOCAB = ROOT / "data" / "news_tags.yaml"
 errors = 0
 
@@ -80,7 +82,21 @@ def main() -> int:
             if sorted(buttons) != sorted(types):
                 report(listing, f"filter buttons {buttons} do not match the type tags {types} in data/news_tags.yaml")
 
-    print(f"\nchecked {len(posts)} posts: {errors} error(s)")
+    # Publications: topic tags only. (The weekly Zotero sync already drops
+    # everything else; this catches hand edits.)
+    pubs = sorted(PUBS.glob("*/index.md"))
+    for f in pubs:
+        fm = front_matter(f)
+        if fm is None:
+            continue
+        tags = fm.get("tags") or []
+        if isinstance(tags, str):
+            tags = [tags]
+        unknown = [str(t) for t in tags if str(t) not in topics]
+        if unknown:
+            report(f, f"unknown tag(s) {unknown}; publications take topic tags only: {', '.join(topics)} (see data/news_tags.yaml)")
+
+    print(f"\nchecked {len(posts)} posts and {len(pubs)} publications: {errors} error(s)")
     return 1 if errors else 0
 
 

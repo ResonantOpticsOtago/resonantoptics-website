@@ -34,6 +34,13 @@ High quality resonators can be used to reduce the linewidth of fibre lasers. We 
 {{< figure src="fibreLaser.jpg" >}}
 Standard fiber ring lasers are cheap, but suffer from unstable lasing behavior and a relative large linewidth. Utilizing a millimeter sized diamond turned CaF2 WGM resonator as a passive filtering element in an erbium-doped fiber ring laser we achieve single mode lasing. This system sustains single mode lasing without the usage of active stabilization techniques which we characterized with a three-cornered-hat measurement to have a linewidth below 13kHz, [Optics Letters (2010)](../../publication/sprenger-caf-2-2010). These measurements were limited by the reference lasers used. Currently we have build an identical WGM system and together with a commercial system have measures the relative frequency stability to be below a 700Hz and [Optics Express (2014)](../../publication/collodo-sub-khz-2014). 
 
+<!-- Publications tagged "frequency-combs" (topic tags: data/news_tags.yaml; set per paper in
+     content/publication/<key>/index.md or as a tag in Zotero). Options:
+     count="10" (0 = all, default) | view="citation" (default), "card" or "date-title-summary" |
+     sort="newest" or "oldest" | featured="first" or "only" | title="Publications" (title="" for none).
+     To show the publications below the news, move this shortcode under the news one. -->
+{{< pubs tag="frequency-combs" >}}
+
 <!-- News posts tagged "frequency-combs" (tags: data/news_tags.yaml). Options:
      count="6" (0 = all) | view="list" or "cards" | columns="2" | title="Related news" (title="" for none).
      Nothing is shown while no post carries the tag. -->

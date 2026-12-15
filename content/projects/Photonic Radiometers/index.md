@@ -48,6 +48,13 @@ This is based on our previous idea of nonlinear frequency conversion. Whispering
 
 We have recently demonstrated the nonlinear optical upconversion of multiple THz channels at frequencies of interest for atmospheric gas monitoring. [Optics Express (2025)](../../publication/suresh-multichannel-2025)
 
+<!-- Publications tagged "radiometer" (topic tags: data/news_tags.yaml; set per paper in
+     content/publication/<key>/index.md or as a tag in Zotero). Options:
+     count="10" (0 = all, default) | view="citation" (default), "card" or "date-title-summary" |
+     sort="newest" or "oldest" | featured="first" or "only" | title="Publications" (title="" for none).
+     To show the publications below the news, move this shortcode under the news one. -->
+{{< pubs tag="radiometer" >}}
+
 <!-- News posts tagged "radiometer" (tags: data/news_tags.yaml). Options:
      count="6" (0 = all) | view="list" or "cards" | columns="2" | title="Related news" (title="" for none).
      Nothing is shown while no post carries the tag. -->

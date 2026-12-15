@@ -13,6 +13,9 @@
     view               citation (default) | card | date-title-summary
     show_search        true (default) | false
     show_filters       true (default) | false   type buttons
+    show_topics        true (default) | false   topic buttons (topic tags and labels:
+                       data/news_tags.yaml). A topic can be linked to directly:
+                       /publication/#thz
     show_sort          true (default) | false
 */}}
 {{ $page := .wcPage }}
@@ -22,6 +25,7 @@
 {{ $view := (index $design "view") | default "citation" }}
 {{ $show_search := partial "functions/coerce_bool" (dict "value" (index $design "show_search") "default" true) }}
 {{ $show_filters := partial "functions/coerce_bool" (dict "value" (index $design "show_filters") "default" true) }}
+{{ $show_topics := partial "functions/coerce_bool" (dict "value" (index $design "show_topics") "default" true) }}
 {{ $show_sort := partial "functions/coerce_bool" (dict "value" (index $design "show_sort") "default" true) }}
 {{ $folders := (index $content "folders") | default (slice "publication") }}
 {{ if eq (printf "%T" $folders) "string" }}{{ $folders = slice $folders }}{{ end }}
@@ -55,6 +59,15 @@
   {{ $types = merge $types (dict $t (add (index $types $t | default 0) 1)) }}
 {{ end }}
 
+{{/* Topics present (order and labels from data/news_tags.yaml), with counts */}}
+{{ $vocab := hugo.Data.news_tags | default dict }}
+{{ $topicLabels := (index $vocab "topic_labels") | default dict }}
+{{ $topics := slice }}
+{{ range $t, $_ := (index $vocab "topics") | default dict }}
+  {{ $n := len (where $items "Params.tags" "intersect" (slice $t)) }}
+  {{ if gt $n 0 }}{{ $topics = $topics | append (dict "tag" $t "n" $n "label" (index $topicLabels $t | default $t)) }}{{ end }}
+{{ end }}
+
 {{ $uid := printf "publist-%s" (substr (md5 (printf "%v" $folders)) 0 6) }}
 
 <div class="container mx-auto px-6 py-10 max-w-4xl" id="{{ $uid }}">
@@ -83,6 +96,15 @@
         </label>
       {{ end }}
     </div>
+    {{ if and $show_topics (gt (len $topics) 0) }}
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="text-sm text-gray-500 mr-1">Topic</span>
+      <button type="button" data-topic="*" class="publist-topic active rounded-full border border-primary-500 px-3 py-1 text-sm">All</button>
+      {{ range sort $topics "n" "desc" }}
+        <button type="button" data-topic="{{ .tag }}" class="publist-topic rounded-full border border-gray-300 dark:border-gray-700 px-3 py-1 text-sm">{{ .label }} <span class="opacity-60">({{ .n }})</span></button>
+      {{ end }}
+    </div>
+    {{ end }}
     <div class="publist-count text-sm text-gray-500" aria-live="polite"></div>
   </div>
 
@@ -94,7 +116,7 @@
       {{ range $item.Params.authors }}{{ $authors = printf "%s %s" $authors . }}{{ end }}
       {{ $pub := printf "%v" ($item.Params.publication | default "") }}
       {{ $search := lower (printf "%s %s %s %s %s" $item.Title $authors $pub ($item.Params.abstract | default "") (delimit ($item.Params.tags | default slice) " ")) }}
-      <div class="publist-item" data-type="{{ $t }}" data-year="{{ $item.Date.Format "2006" }}" data-date="{{ $item.Date.Format "2006-01-02" }}" data-title="{{ lower $item.Title }}" data-search="{{ $search }}">
+      <div class="publist-item" data-type="{{ $t }}" data-topics="{{ delimit ($item.Params.tags | default slice) " " }}" data-year="{{ $item.Date.Format "2006" }}" data-date="{{ $item.Date.Format "2006-01-02" }}" data-title="{{ lower $item.Title }}" data-search="{{ $search }}">
         {{ partial "functions/render_view" (dict "page" $page "item" $item "view" $view "index" $index) }}
       </div>
     {{ end }}
@@ -113,15 +135,17 @@
   var count = root.querySelector('.publist-count');
   var empty = root.querySelector('.publist-empty');
   var type = '*';
+  var topic = '*';
   function apply() {
     var q = search ? search.value.trim().toLowerCase() : '';
     var shown = 0;
     items.forEach(function (el) {
-      var ok = (type === '*' || el.dataset.type === type) && (!q || el.dataset.search.indexOf(q) !== -1);
+      var ok = (type === '*' || el.dataset.type === type) &&
+               (topic === '*' || (' ' + el.dataset.topics + ' ').indexOf(' ' + topic + ' ') !== -1) && (!q || el.dataset.search.indexOf(q) !== -1);
       el.style.display = ok ? '' : 'none';
       if (ok) shown++;
     });
-    if (count) count.textContent = shown + ' of ' + items.length + (type !== '*' || q ? ' shown' : '');
+    if (count) count.textContent = shown + ' of ' + items.length + (type !== '*' || topic !== '*' || q ? ' shown' : '');
     if (empty) empty.classList.toggle('hidden', shown > 0);
   }
   function resort() {
@@ -148,6 +172,32 @@
       apply();
     });
   });
+  function mark(buttons, btn) {
+    buttons.forEach(function (b) {
+      var active = b === btn;
+      b.classList.toggle('active', active);
+      b.classList.toggle('border-primary-500', active);
+      b.classList.toggle('border-gray-300', !active);
+      b.classList.toggle('dark:border-gray-700', !active);
+    });
+  }
+  var topicButtons = Array.prototype.slice.call(root.querySelectorAll('.publist-topic'));
+  function setTopic(t, updateHash) {
+    var btn = topicButtons.filter(function (b) { return b.dataset.topic === t; })[0];
+    if (!btn) return;
+    topic = t;
+    mark(topicButtons, btn);
+    if (updateHash && window.history && history.replaceState) {
+      history.replaceState(null, '', t === '*' ? location.pathname + location.search : '#' + t);
+    }
+    apply();
+  }
+  topicButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () { setTopic(btn.dataset.topic, true); });
+  });
+  function fromHash() { var h = decodeURIComponent(location.hash.replace(/^#/, '')); if (h) setTopic(h, false); }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
   apply();
 })();
 </script>

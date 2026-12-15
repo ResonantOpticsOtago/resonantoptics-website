@@ -45,6 +45,13 @@ We are working together with the [QIV group at the MPL](https://www.mpl.mpg.de/d
 {{< cite page="/publication/fortsch-highly-2015/" view="inline" >}}  In order to determine the exact modal parameters we have devised a method to clearly identify each mode (2014):
 {{< cite page="/publication/schunk-identifying-2014/" view="inline" >}} 
 
+<!-- Publications tagged "transduction,nonlinear-optics" (topic tags: data/news_tags.yaml; set per paper in
+     content/publication/<key>/index.md or as a tag in Zotero). Options:
+     count="10" (0 = all, default) | view="citation" (default), "card" or "date-title-summary" |
+     sort="newest" or "oldest" | featured="first" or "only" | title="Publications" (title="" for none).
+     To show the publications below the news, move this shortcode under the news one. -->
+{{< pubs tag="transduction,nonlinear-optics" >}}
+
 <!-- News posts tagged "transduction" (tags: data/news_tags.yaml). Options:
      count="6" (0 = all) | view="list" or "cards" | columns="2" | title="Related news" (title="" for none).
      Nothing is shown while no post carries the tag. -->
