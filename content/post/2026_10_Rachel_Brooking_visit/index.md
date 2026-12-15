@@ -16,5 +16,6 @@ On 12 October 2026 we welcomed Hon Rachel Brooking, MP for Dunedin, to our labor
 
 We showed her the labs in which the [Tuwhiri](https://tuwhiri.ac.nz) instrument is being developed and talked about the science landscape in New Zealand.
 
-
 ![Rachel's visit](featured.jpeg)
+
+Tuwhiri is building a compact [photonic radiometer](/projects/photonic-radiometers/) to monitor ozone and other gases in the stratosphere from a small satellite. Much of that work happens here in Dunedin, in our laboratories and in Annika Seppälä's atmospheric science group, so it was a pleasure to show our local MP what is being built in her electorate. Her visit follows those of the science ministers [Shane Reti](/post/2025_12_minister_reti/) and [Penny Simmonds](/post/2026_08_minister_simmonds/).
