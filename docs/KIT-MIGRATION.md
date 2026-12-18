@@ -1,5 +1,10 @@
 # Migration to HugoBlox Kit (Tailwind) — state of the `kit` branch
 
+> **Historical note.** This file records the migration to HugoBlox Kit in
+> October–December 2026. The current description of the site is
+> [MAINTAINERS.md](MAINTAINERS.md); where the two differ, that one is right.
+
+
 Phase 1 ("spike") result, 20 Oct 2026. The branch builds and is complete in
 content; it is a proposal for you to judge on the Netlify preview. Nothing on
 `draft` or `main` has changed.
