@@ -8,7 +8,7 @@ image:
   focal_point: ''
   preview_only: true
 summary: 'Harald joins the team of *Optics Letters* as Topical Editor '
-tags: []
+tags: [awards]
 title: OSA Optics Letters - Topical Editor
 ---
 Harald join the team of *Optics Letters* as Topical Editor

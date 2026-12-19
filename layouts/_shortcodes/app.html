@@ -1,0 +1,32 @@
+{{- /*
+  Site shortcode "app": link to (or embed) a stand-alone HTML page kept in
+  the repository under static/, e.g. an interactive demonstration. Prints
+  NOTHING while the file does not exist, so a page can mention an app before
+  the file has been added.
+
+    app file="apps/billiard-surface-of-section.html" text="Open the interactive billiard"
+    app file="apps/billiard-surface-of-section.html" mode="embed" height="720"
+  (written in Markdown between the usual shortcode brackets)
+
+  file    required; path below static/ (the file is served at /<file>)
+  text    link or button text; default "Open the interactive demonstration"
+  mode    button (default) | link (plain text link) | embed (shown inside the page, with a link below)
+  height  for mode="embed": height in px, default 640
+*/ -}}
+{{- $file := strings.TrimPrefix "/" (.Get "file" | default "") -}}
+{{- $text := .Get "text" | default "Open the interactive demonstration" -}}
+{{- $mode := .Get "mode" | default "button" -}}
+{{- $height := int (.Get "height" | default 640) -}}
+{{- if and $file (fileExists (printf "static/%s" $file)) -}}
+  {{- $url := $file | relURL -}}
+  {{- if eq $mode "embed" -}}
+<div class="not-prose my-6">
+  <iframe src="{{ $url }}" title="{{ $text }}" loading="lazy" style="width:100%;height:{{ $height }}px;border:1px solid rgba(128,128,128,.4);border-radius:8px;background:#fff"></iframe>
+  <p class="mt-2 text-sm"><a class="underline" href="{{ $url }}" target="_blank" rel="noopener">{{ $text }} (full page)</a></p>
+</div>
+  {{- else if eq $mode "link" -}}
+<a href="{{ $url }}" target="_blank" rel="noopener">{{ $text }}</a>
+  {{- else -}}
+<p class="not-prose my-6"><a href="{{ $url }}" target="_blank" rel="noopener" class="inline-block rounded-md border border-primary-600 px-4 py-2 text-sm font-semibold text-primary-700 dark:text-primary-300 hover:bg-primary-600 hover:text-white">{{ $text }} →</a></p>
+  {{- end -}}
+{{- end -}}

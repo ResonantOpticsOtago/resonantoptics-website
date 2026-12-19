@@ -8,7 +8,7 @@ image:
   focal_point: ''
   preview_only: true
 summary: PhD Position available *Dual-comb spectroscopy* ...
-tags: []
+tags: [group, frequency-combs]
 title: Open PhD position
 ---
 The Resonant Optics group at The University of Otago, in Dunedin, New Zealand, led by A.-Prof. Harald Schwefel has an open position for a fully funded PhD student.

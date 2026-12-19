@@ -9,8 +9,7 @@ image:
   preview_only: true
 summary: Mallika has been awarded $80,000 Catalyst:Seeding funding for *Novel terahertz antennas for next-generation photonic radiometers
   ...*
-tags: 
-  - Radiometer
+tags: [funding, thz, radiometer]
 title: Catalyst:Seeding grant awarded
 ---
 Mallika has been awarded $80,000 from the Royal Society of New Zealand [Catalyst:Seeding](https://www.mbie.govt.nz/science-and-technology/science-and-innovation/funding-information-and-opportunities/investment-funds/catalyst-fund/) funding together with our international collaborator in Australia, Prof. Withawat Withayachumnankul to explore *Novel terahertz antennas for next-generation photonic radiometers*.

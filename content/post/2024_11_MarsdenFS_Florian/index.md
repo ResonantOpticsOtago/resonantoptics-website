@@ -9,8 +9,7 @@ image:
   preview_only: true
 summary: We are excited that Florian received a Marsden Fast Start ...
   ...
-tags:
-- Google
+tags: [funding, frequency-combs]
 title: Marsden Fast Start Award 2024
 ---
 {{< figure src="featured.png" title="" >}}

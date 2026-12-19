@@ -8,7 +8,7 @@ image:
   focal_point: ''
   preview_only: true
 summary: Mika's work on THz upconversion was selected for **Editor's pick in Optics Express** ...
-tags: []
+tags: [publications, thz]
 title: Editor's pick in Optics Express
 ---
 {{< figure src="featured.jpeg" title="" >}}

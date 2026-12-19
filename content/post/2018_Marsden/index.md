@@ -10,7 +10,7 @@ image:
 summary: Together with our colleagues in Auckland we are awarded a Marsden research
   fund $910,000 for the topic *Microresonator frequency combs through second-order
   nonlinearities*
-tags: []
+tags: [funding, frequency-combs]
 title: Marsden funding awarded
 ---
 {{< figure src="featured.png" title="" >}}

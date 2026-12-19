@@ -12,6 +12,9 @@ below the front matter.  The script merges the two:
   3. for every entry, write content/publication/<key>/index.md with the fresh
      bibliographic fields plus the curated fields and body text taken from the
      existing file (if any), and refresh cite.bib;
+     `tags` are special: only topic tags from data/news_tags.yaml are kept.
+     A topic tag set in Zotero or by hand in index.md survives; publisher
+     keywords ("Optical resonators", "Q factor", ...) are dropped;
   4. remove folders that are no longer in the library, but only if they contain
      nothing except the generated index.md and cite.bib; folders with extra
      files (images, PDFs) are kept and reported.
@@ -50,7 +53,10 @@ except ImportError:  # pragma: no cover
 
 ROOT = Path(__file__).resolve().parent.parent
 PUB_DIR = ROOT / "content" / "publication"
+KIT_SITE = False  # set in main(): True when the site runs on HugoBlox Kit
+TOPICS: list[str] = []  # set in main(): topic tags allowed on publications
 BIB_FILE = ROOT / "publications.bib"
+VOCAB_FILE = ROOT / "data" / "news_tags.yaml"
 API = "https://api.zotero.org"
 GROUP_ID = "6718035"  # https://www.zotero.org/groups/6718035/
 
@@ -68,7 +74,7 @@ GENERATED_FILES = {"index.md", "cite.bib"}
 # Canonical key order in the written front matter.
 KEY_ORDER = [
     "title", "subtitle", "authors", "author_notes", "date", "publication_types",
-    "publication", "publication_short", "doi", "abstract", "summary", "tags",
+    "publication", "publication_short", "doi", "hugoblox", "abstract", "summary", "tags",
     "links", "url_pdf", "url_code", "url_dataset", "url_poster", "url_project",
     "url_slides", "url_source", "url_video", "slides", "featured", "image",
     "projects", "draft",
@@ -200,10 +206,24 @@ def hugo_urlize(s: str) -> str:
 
 
 def load_profiles() -> list[tuple[str, str, list[str]]]:
-    """Group members from content/authors: (folder slug, last name, given-name tokens).
-    The slug is the stable identifier used in `authors:` lists; the display name
-    comes from the profile, so folder names are free."""
+    """Group members: (identifier, last name, given-name tokens).
+    Read from data/authors/<id>.yaml (HugoBlox Kit); falls back to the older
+    content/authors/<id>/_index.md layout. The identifier is what `authors:`
+    lists contain; the display name comes from the profile, so file names are free."""
     out = []
+    data_dir = ROOT / "data" / "authors"
+    if data_dir.is_dir() and any(data_dir.glob("*.y*ml")):
+        for f in sorted(list(data_dir.glob("*.yaml")) + list(data_dir.glob("*.yml"))):
+            d = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+            name = d.get("name") if isinstance(d.get("name"), dict) else {}
+            display = " ".join(str(name.get("display") or "").split())
+            last = str(name.get("family") or "").strip() or (display.split()[-1] if display else "")
+            first = str(name.get("given") or "").strip()
+            if not last:
+                continue
+            given = first.split() if first else (display[: len(display) - len(last)].split() if display.lower().endswith(last.lower()) else [])
+            out.append((f.stem, last, given))
+        return out
     authors_dir = ROOT / "content" / "authors"
     if not authors_dir.is_dir():
         return out
@@ -308,8 +328,68 @@ def identity(fm: dict) -> tuple[str | None, str | None]:
     return doi, title
 
 
+def site_uses_kit() -> bool:
+    """True when the site runs on HugoBlox Kit (params.yaml has `hugoblox: schema: "2.0"`)."""
+    f = ROOT / "config" / "_default" / "params.yaml"
+    try:
+        cfg = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+    except Exception:  # noqa: BLE001
+        return False
+    return str(((cfg.get("hugoblox") or {}).get("schema")) or "").startswith("2")
+
+
+def to_kit_shape(fm: dict) -> dict:
+    """Convert the converter's legacy publication fields to the Kit's structured
+    shape (silences the Kit's per-page deprecation warnings):
+      publication: "*Name*"            -> publication: {name: "Name"}
+      publication_short: "*NAME*"      -> publication: {name, short_name: "NAME"}
+      doi: "10.x/y"                    -> hugoblox: {ids: {doi: "10.x/y"}}
+    Idempotent: already-structured values pass through."""
+    fm = dict(fm)
+    raw = fm.get("publication")
+    if isinstance(raw, str):
+        name = raw.strip().strip("*").strip()
+        pub: dict = {"name": name} if name else {}
+        short = fm.pop("publication_short", None)
+        if isinstance(short, str) and short.strip():
+            pub["short_name"] = short.strip().strip("*").strip()
+        fm["publication"] = pub
+    elif raw is None:
+        fm.pop("publication", None)
+    doi = fm.pop("doi", None)
+    if doi:
+        hb = fm.get("hugoblox") if isinstance(fm.get("hugoblox"), dict) else {}
+        ids = hb.get("ids") if isinstance(hb.get("ids"), dict) else {}
+        ids = {**ids, "doi": str(doi).strip()}
+        fm["hugoblox"] = {**hb, "ids": ids}
+    return fm
+
+
+def load_topics() -> list[str]:
+    """Topic tags allowed on publications (data/news_tags.yaml, `topics`), in file order."""
+    try:
+        vocab = yaml.safe_load(VOCAB_FILE.read_text(encoding="utf-8")) or {}
+    except Exception:  # noqa: BLE001
+        return []
+    return [str(t) for t in (vocab.get("topics") or {})]
+
+
+def topic_tags(generated: dict, old: dict | None, topics: list[str]) -> list[str]:
+    """Topic tags of a publication: those set in Zotero plus those set by hand in
+    the existing index.md. Only exact vocabulary tags count (e.g. `thz`,
+    `frequency-combs`), so a publisher keyword such as "Frequency combs" does
+    not tag a paper by accident. To remove a topic, remove it in both places."""
+    have = {str(t).strip() for src in (generated, old or {}) for t in (src.get("tags") or [])}
+    return [t for t in topics if t in have]
+
+
 def merge(generated: dict, old: dict | None) -> dict:
     fm = {k: v for k, v in generated.items() if k not in EPHEMERAL_KEYS}
+    tags = topic_tags(generated, old, TOPICS)
+    if tags:
+        fm["tags"] = tags
+    else:
+        fm.pop("tags", None)
     # `featured` used to be expressed as an extra entry in publication_types.
     types = [t for t in (fm.get("publication_types") or []) if t != "featured"]
     fm["publication_types"] = types
@@ -325,6 +405,8 @@ def merge(generated: dict, old: dict | None) -> dict:
             fm["featured"] = True
     if fm.get("featured") is not True:
         fm.pop("featured", None)
+    if KIT_SITE:
+        fm = to_kit_shape(fm)
     return fm
 
 
@@ -380,6 +462,10 @@ def main() -> int:
 
     if not PUB_DIR.is_dir():
         sys.exit(f"{PUB_DIR} not found; run from the repository")
+    global KIT_SITE, TOPICS
+    KIT_SITE = site_uses_kit()
+    TOPICS = load_topics()
+    print("publication front matter shape:", "HugoBlox Kit (structured)" if KIT_SITE else "legacy (Bootstrap theme)")
 
     raw = args.bib.read_text(encoding="utf-8") if args.bib else fetch_bibtex(
         args.group, args.collection, os.environ.get("ZOTERO_API_KEY") or None

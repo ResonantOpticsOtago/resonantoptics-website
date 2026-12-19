@@ -1,75 +1,60 @@
 ---
-# Display name
-title: Florian Sedlmeir 
+# Profile page of Florian Sedlmeir. The data (name, role, bio, interests, education,
+# links, photo) lives in data/authors/florian-sedlmeir.yaml - edit it there.
+# This file only chooses the page layout and keeps the old address working.
+title: Florian Sedlmeir
+aliases:
+  - /author/florian-sedlmeir/
 
-# Full Name (for SEO)
-first_name: Florian
-last_name: Sedlmeir
-
-# Username (this should match the folder name)
-authors:
-  - florian-sedlmeir
-
-# Is this the primary user of the site?
-superuser: false
-
-# Role/position
-role: Marie Skłodowska Curie Fellow
-
-# Organizations/Affiliations
-organizations:
-  - name: Department of Physics, University of Otago
-  - name: University Carlos III of Madrid (UC3M) in Madrid, Spain
-    url: ''
-
-# Short bio (displayed in user profile at end of posts)
-bio: I work on Resonant Optics.
-
-interests:
-  - Resonant Optics
-  - High Quality Optical Resonators
-  - Nonlinear Optics
-
-education:
-  courses:
-    - course: PhD Physics
-      institution: University of Erlangen-Nürnberg, Germany
-      year: 2017
-  
-# Social/Academic Networking
-# For available icons, see: https://docs.hugoblox.com/getting-started/page-builder/#icons
-#   For an email link, use "fas" icon pack, "envelope" icon, and a link in the
-#   form "mailto:your-email@example.com" or "#contact" for contact widget.
-social:
-#  - icon: envelope
-#    icon_pack: fas
-#    link: 'mailto:harald.schwefel@otago.ac.nz'
-  - icon: google-scholar
-    icon_pack: ai
-    link: https://scholar.google.co.nz/citations?user=4QDtGVwAAAAJ
-#  - icon: github
-#    icon_pack: fab
-#    link: https://github.com/gcushen
-
-# Link to a PDF of your resume/CV from the About widget.
-# To enable, copy your resume/CV to `static/files/cv.pdf` and uncomment the lines below.
-# - icon: cv
-#   icon_pack: ai
-#   link: files/cv.pdf
-
-# Enter email to display Gravatar (if Gravatar enabled in Config)
-email: 'florian.sedlmeir@otago.ac.nz'
-
-# Highlight the author in author lists? (true/false)
-highlight_name: false
-
-# Organizational groups that you belong to (for People widget)
-#   Set this to `[]` or comment out if you are not using People widget.
-user_groups:
-  - Researchers
-  - Alumni
+# Layout: a landing page made of blocks (photo, bio, interests, education,
+# then the person's publications and news). To use the Kit's plain profile
+# page instead (photo, bio, links, then a card list of their content),
+# delete `type: landing` and the whole `sections` list.
+type: landing
+sections:
+  # Photo, name, role, affiliation, biography and links (Kit block).
+  - block: resume-biography
+    content:
+      username: florian-sedlmeir
+    design:
+      name:
+        size: compact           # compact | default
+  # Interests and education as simple lists (site block; see
+  # layouts/_partials/hbx/blocks/author-details/). Alternative: the Kit's
+  # `resume-biography-3` block shows both in a larger timeline style - replace
+  # the two blocks above/below with:
+  # - block: resume-biography-3
+  #   content:
+  #     username: florian-sedlmeir
+  - block: author-details
+    content:
+      username: florian-sedlmeir
+      headings:
+        interests: Interests
+        education: Education
+      show_year: true
+    design:
+      columns: 2                # 2 (side by side) | 1
+  - block: content-collection
+    content:
+      title: Publications
+      count: 0                  # 0 = all
+      filters:
+        folders:
+          - publication
+        author: florian-sedlmeir
+    design:
+      view: citation            # citation | card | date-title-summary
+  - block: content-collection
+    content:
+      title: News
+      count: 6                  # 0 = all
+      filters:
+        folders:
+          - post
+        author: florian-sedlmeir
+    design:
+      view: card-grid           # card-grid (pictures, `columns` wide) | card (one wide column) | date-title-summary
+      columns: 2
+      show_read_time: false
 ---
-
-Florian Sedlmeir was a PhD Student at the Max Planck Institute for the Science of Light in Germany. Subsequently he spend time as a Research Assistant at the University of Otago and as a Postdoc at the Max Planck Institute for the Science of Light in the QIV group. He then spend some time in industry to return to Otago in 2022. 
-
-Florian received the prestigous Marie Skłodowska Curie Fellowship in 2024 as well as a Marsden Fast-Start. He will spend the out-going phase of the Marie Skłodowska Curie Fellowship at Otago.

@@ -1,0 +1,19 @@
+schema: hugoblox/author/v1
+slug: sky-mills
+name:
+  display: Sky Mills
+  given: Sky
+  family: Mills
+role: Summer Student
+bio: Sky Mills is a Summer Student in the group. She joined in November 2026 after completing her Bachelor in Physics at the University of Otago.
+affiliations:
+- name: Department of Physics, University of Otago
+links: []
+interests:
+- Resonant Optics
+education:
+- degree: BSc Physics
+  institution: University of Otago
+  end: '2026-12-31'
+user_groups:
+- Students

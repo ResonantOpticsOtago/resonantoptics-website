@@ -9,7 +9,7 @@ image:
   preview_only: true
 summary: We have been awarded funding from the competitive Marsden research fund $899,000
   for the topic *Dual-comb spectroscopy - resolving optical precision electronically*
-tags: []
+tags: [funding, frequency-combs]
 title: 2020 Marsden funding awarded
 ---
 {{< figure src="featured.png" title="" >}}

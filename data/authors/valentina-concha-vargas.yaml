@@ -1,0 +1,16 @@
+schema: hugoblox/author/v1
+slug: valentina-concha-vargas
+name:
+  display: Valentina Concha Vargas
+  given: Valentina
+  family: Concha Vargas
+role: MSc Student
+bio: Valentina Concha Vargas is a MSc Student in the Physics Department of the University of Otago and joined the group in November 2026.
+affiliations:
+- name: Department of Physics, University of Otago
+links: []
+interests:
+- Resonant Optics
+education: []
+user_groups:
+- Students

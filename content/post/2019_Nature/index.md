@@ -9,7 +9,7 @@ image:
   preview_only: true
 summary: Today our article on generating an *Electro-optic frequency comb* has been
   published in **Nature** ...
-tags: []
+tags: [publications, frequency-combs]
 title: Frequency comb published in Nature
 ---
 {{< figure src="NatureArticle.png" title="" >}}

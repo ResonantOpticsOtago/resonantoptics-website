@@ -9,8 +9,7 @@ image:
   preview_only: true
 summary: We are hosting the 7th international workshop **WOMA 2024** here in Dunedin
   ...
-tags:
-- WOMA2024
+tags: [conferences]
 title: WOMA 2024
 ---
 {{< figure src="featured.png" title="" >}}

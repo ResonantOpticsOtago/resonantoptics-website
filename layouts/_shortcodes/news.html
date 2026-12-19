@@ -1,0 +1,46 @@
+{{- /*
+  Site shortcode "news": a fixed-filter list of news posts carrying one tag.
+  Meant for the bottom of a project page; prints nothing when no post matches.
+
+    news tag="radiometer"
+    news tag="radiometer" title="Related news" count="6" view="cards" columns="2"
+  (written in Markdown between the usual shortcode brackets)
+
+  tag      required; a tag from data/news_tags.yaml (topics or types)
+  title    heading, default "Related news"; title="" for none
+  count    how many, newest first; default 6; 0 = all
+  view     list (default: date, title, summary) | cards (picture cards)
+  columns  for view="cards": 1 | 2 (default) | 3
+*/ -}}
+{{- $tag := lower (.Get "tag" | default "") -}}
+{{- $title := "Related news" -}}
+{{- if isset .Params "title" }}{{ $title = .Get "title" }}{{ end -}}
+{{- $count := int (.Get "count" | default 6) -}}
+{{- $view := .Get "view" | default "list" -}}
+{{- $columns := printf "%v" (.Get "columns" | default 2) -}}
+{{- $items := where (where site.RegularPages "Section" "post") "Params.tags" "intersect" (slice $tag) -}}
+{{- $items = $items.ByDate.Reverse -}}
+{{- $total := len $items -}}
+{{- if gt $count 0 }}{{ $items = first $count $items }}{{ end -}}
+{{- if gt $total 0 -}}
+<div class="not-prose mt-12">
+  {{ with $title }}<h2 class="text-2xl font-semibold mb-6">{{ . }}</h2>{{ end }}
+  {{ if eq $view "cards" }}
+    {{ $grid := dict "1" "grid grid-cols-1 gap-8" "2" "grid grid-cols-1 md:grid-cols-2 gap-8" "3" "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" }}
+    <div class="{{ index $grid $columns | default (index $grid "2") }}">
+      {{ range $i, $item := $items }}
+        {{ partial "views/card" (dict "page" $.Page "item" $item "index" $i "config" (dict "fill_image" true "show_date" true "show_read_time" false "show_read_more" false)) }}
+      {{ end }}
+    </div>
+  {{ else }}
+    <div class="flex flex-col space-y-12">
+      {{ range $i, $item := $items }}
+        {{ partial "views/date-title-summary" (dict "page" $.Page "item" $item "index" $i) }}
+      {{ end }}
+    </div>
+  {{ end }}
+  {{ if gt $total (len $items) }}
+    <p class="mt-8 text-sm"><a class="underline" href="{{ "post/" | relURL }}">All news ({{ $total }} on this topic)</a></p>
+  {{ end }}
+</div>
+{{- end -}}

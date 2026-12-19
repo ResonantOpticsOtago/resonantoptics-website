@@ -10,9 +10,7 @@ image:
   preview_only: true
 summary: 'Our WE-Heraeus Seminar #749 *Photonic Links for Quantum Technology Platforms*
   starts in two weeks ...'
-tags:
-- WE-Heraeus
-- out
+tags: [conferences, transduction]
 title: 'WE-Heraeus Seminar #749'
 ---
 {{< figure src="logo.svg" >}}

@@ -8,7 +8,7 @@ image:
   focal_point: ''
   preview_only: true
 summary: Nick's work on Non-Hermitian Physics and Magnons was published in **Nature Physics** ...
-tags: []
+tags: [publications, magnonics]
 title: Coherent control of magnon-polaritons in Nature Physics
 ---
 {{< figure src="featured.png" title="" >}}

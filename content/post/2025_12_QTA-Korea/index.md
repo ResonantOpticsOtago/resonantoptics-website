@@ -8,7 +8,7 @@ image:
   focal_point: ''
   preview_only: true
 summary: $450k Funding for from QTA & Catalyst:Strategic awarded ...
-tags: []
+tags: [funding, transduction]
 title: 'Transduction of electrically driven single photons: Surface acoustic waves meet whispering gallery mode resonators'
 
 ---

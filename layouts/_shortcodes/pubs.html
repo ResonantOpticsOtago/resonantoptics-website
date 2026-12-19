@@ -1,0 +1,46 @@
+{{- /*
+  Site shortcode "pubs": a fixed-filter list of publications carrying one (or
+  one of several) topic tags. Meant for the bottom of a project page; prints
+  nothing when no publication matches.
+
+    pubs tag="thz"
+    pubs tag="transduction,nonlinear-optics" title="Publications" count="10" view="citation" sort="newest"
+  (written in Markdown between the usual shortcode brackets)
+
+  tag      required; one or more topic tags from data/news_tags.yaml, comma separated
+  title    heading, default "Publications"; title="" for none
+  count    how many; default 0 = all. With a limit, a link to the full list follows.
+  view     citation (default: full reference) | card (with picture) | date-title-summary
+  sort     newest (default) | oldest
+  featured first (default: off) | only   "first" lists featured papers before the rest
+*/ -}}
+{{- $tags := slice -}}
+{{- range split (.Get "tag" | default "") "," }}{{ with trim . " " }}{{ $tags = $tags | append (lower .) }}{{ end }}{{ end -}}
+{{- $title := "Publications" -}}
+{{- if isset .Params "title" }}{{ $title = .Get "title" }}{{ end -}}
+{{- $count := int (.Get "count" | default 0) -}}
+{{- $view := .Get "view" | default "citation" -}}
+{{- $sort := .Get "sort" | default "newest" -}}
+{{- $featured := .Get "featured" | default "" -}}
+{{- $items := where (where site.RegularPages "Section" "publication") "Params.tags" "intersect" $tags -}}
+{{- if eq $featured "only" }}{{ $items = where $items "Params.featured" true }}{{ end -}}
+{{- $items = $items.ByDate -}}
+{{- if ne $sort "oldest" }}{{ $items = $items.Reverse }}{{ end -}}
+{{- if eq $featured "first" -}}
+  {{- $items = (where $items "Params.featured" true) | append (where $items "Params.featured" "ne" true) -}}
+{{- end -}}
+{{- $total := len $items -}}
+{{- if gt $count 0 }}{{ $items = first $count $items }}{{ end -}}
+{{- if gt $total 0 -}}
+<div class="not-prose pubs-list mt-12">
+  {{ with $title }}<h2 class="text-2xl font-semibold mb-6">{{ . }}</h2>{{ end }}
+  <div class="flex flex-col space-y-3">
+    {{ range $i, $item := $items }}
+      {{ partial "functions/render_view" (dict "page" $.Page "item" $item "view" $view "index" $i) }}
+    {{ end }}
+  </div>
+  {{ if gt $total (len $items) }}
+    <p class="mt-6 text-sm"><a class="underline" href="{{ "publication/" | relURL }}#{{ index $tags 0 }}">All {{ $total }} publications on this topic</a></p>
+  {{ end }}
+</div>
+{{- end -}}
