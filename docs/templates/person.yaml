@@ -1,0 +1,27 @@
+# Template for a new person. Copy to data/authors/firstname-lastname.yaml
+# (lower case, hyphens; the file name is the person's identifier and must
+# equal `slug` below) and fill in. Indentation matters: two spaces, no tabs.
+schema: hugoblox/author/v1
+slug: firstname-lastname
+name:
+  display: Firstname Lastname     # as shown on the site
+  given: Firstname                # as on your papers (links your publications to you)
+  family: Lastname
+role: PhD Student                 # one line under the name
+bio: Firstname Lastname is a PhD Student in the Physics Department of the University of Otago.
+affiliations:
+- name: Department of Physics, University of Otago
+links:                            # optional; delete what you do not need
+- icon: at-symbol
+  url: mailto:firstname.lastname@otago.ac.nz
+- icon: academicons/google-scholar
+  url: https://scholar.google.com/citations?user=XXXXXXXX
+interests:
+- Resonant Optics
+education:
+- degree: BSc(Hons) Physics
+  institution: University of Otago
+  start: '2021-01-01'             # optional
+  end: '2024-12-31'               # the year is what is shown
+user_groups:                      # section of the People page; see content/people/index.md
+- PhD Students

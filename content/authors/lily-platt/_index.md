@@ -1,70 +1,60 @@
 ---
-# Display name
+# Profile page of Lily Platt. The data (name, role, bio, interests, education,
+# links, photo) lives in data/authors/lily-platt.yaml - edit it there.
+# This file only chooses the page layout and keeps the old address working.
 title: Lily Platt
+aliases:
+  - /author/lily-platt/
 
-# Full Name (for SEO)
-first_name: Lily
-last_name: Platt
-
-# Username (this should match the folder name)
-authors:
-  - lily-platt
-
-# Is this the primary user of the site?
-superuser: false
-
-# Role/position
-role: Honours Student
-
-# Organizations/Affiliations
-organizations:
-  - name: Department of Physics, University of Otago
-    url: ''
-
-# Short bio (displayed in user profile at end of posts)
-bio: I work on Resonant Optics.
-
-interests:
-  - Resonant Optics
-  - THz Resonators
-
-education:
-  courses:
-    - course: Honours
-      institution: University of Otago
-      year: 2022
-  
-# Social/Academic Networking
-# For available icons, see: https://docs.hugoblox.com/getting-started/page-builder/#icons
-#   For an email link, use "fas" icon pack, "envelope" icon, and a link in the
-#   form "mailto:your-email@example.com" or "#contact" for contact widget.
-#social:
-#  - icon: envelope
-#    icon_pack: fas
-#    link: 'mailto:harald.schwefel@otago.ac.nz'
-#  - icon: google-scholar
-#    icon_pack: ai
-#    link: https://scholar.google.co.nz/citations?user=Ua-xeesAAAAJ
-#  - icon: github
-#    icon_pack: fab
-#    link: https://github.com/gcushen
-
-# Link to a PDF of your resume/CV from the About widget.
-# To enable, copy your resume/CV to `static/files/cv.pdf` and uncomment the lines below.
-# - icon: cv
-#   icon_pack: ai
-#   link: files/cv.pdf
-
-# Enter email to display Gravatar (if Gravatar enabled in Config)
-email: ''
-
-# Highlight the author in author lists? (true/false)
-highlight_name: false
-
-# Organizational groups that you belong to (for People widget)
-#   Set this to `[]` or comment out if you are not using People widget.
-user_groups:
-  - Alumni
+# Layout: a landing page made of blocks (photo, bio, interests, education,
+# then the person's publications and news). To use the Kit's plain profile
+# page instead (photo, bio, links, then a card list of their content),
+# delete `type: landing` and the whole `sections` list.
+type: landing
+sections:
+  # Photo, name, role, affiliation, biography and links (Kit block).
+  - block: resume-biography
+    content:
+      username: lily-platt
+    design:
+      name:
+        size: compact           # compact | default
+  # Interests and education as simple lists (site block; see
+  # layouts/_partials/hbx/blocks/author-details/). Alternative: the Kit's
+  # `resume-biography-3` block shows both in a larger timeline style - replace
+  # the two blocks above/below with:
+  # - block: resume-biography-3
+  #   content:
+  #     username: lily-platt
+  - block: author-details
+    content:
+      username: lily-platt
+      headings:
+        interests: Interests
+        education: Education
+      show_year: true
+    design:
+      columns: 2                # 2 (side by side) | 1
+  - block: content-collection
+    content:
+      title: Publications
+      count: 0                  # 0 = all
+      filters:
+        folders:
+          - publication
+        author: lily-platt
+    design:
+      view: citation            # citation | card | date-title-summary
+  - block: content-collection
+    content:
+      title: News
+      count: 6                  # 0 = all
+      filters:
+        folders:
+          - post
+        author: lily-platt
+    design:
+      view: card-grid           # card-grid (pictures, `columns` wide) | card (one wide column) | date-title-summary
+      columns: 2
+      show_read_time: false
 ---
-
-Lily Platt was an Honours Student in the Physics Department of the University of Otago. Her research interests are in high quality optical resonators. 

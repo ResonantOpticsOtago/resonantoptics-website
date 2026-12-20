@@ -9,9 +9,7 @@ image:
   preview_only: true
 summary: 'Harald gives a presentation online on *CHI-2 vs. CHI-3: electro-optic (dual-)
   frequency combs* at European workshop ...'
-tags:
-- CHI2 Workshop
-- invited talks
+tags: [conferences, frequency-combs]
 title: Talk at CHI2 Workshop
 ---
 Harald gives a presentation online on *CHI-2 vs. CHI-3: electro-optic (dual-) frequency combs* at European workshop "CHI-2 photonics in microresonators and beyond"

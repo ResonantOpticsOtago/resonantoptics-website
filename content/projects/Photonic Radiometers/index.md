@@ -44,6 +44,18 @@ We were funded (2021-2024) through the **MBIE Endeavour** *Space-ready radiomete
 ## Photonic Radiometer approach
 We will develop and build a new class of radiometers that converts low-energy microwave radiation into the optical regime where detection is easier. Being cheaper, compact, energy-efficient, and less sensitive to noise, they will be able to be deployed on a low-cost CubeSat. 
 
-This is based on our previous idea of nonlinear frequency conversion. Whispering gallery mode resonators allow the tight confinement of both THz and optical radiation. With high quality confinement, the electro-magnetic field strength can get large enough that within a nonlinear material both wavelength can interact. We have proposed to use such a triple resonant system for sensitive detection of microwave and THz radiation [Phys. Rev. A. (2009)]({{< ref "../publication/strekalov-microwave-2009" >}}). We have furthermore shown theoretically and experimentally that the sensitivity can be so high that such systems could be used to detect the cosmic microwave background or be used for studying the temperature in the upper atmosphere [Optica (2018)]({{< ref "../publication/botello-sensitivity-2018" >}}).
+This is based on our previous idea of nonlinear frequency conversion. Whispering gallery mode resonators allow the tight confinement of both THz and optical radiation. With high quality confinement, the electro-magnetic field strength can get large enough that within a nonlinear material both wavelength can interact. We have proposed to use such a triple resonant system for sensitive detection of microwave and THz radiation [Phys. Rev. A. (2009)]({{< ref "../publication/strekalov-microwave-2009" >}}). We have furthermore shown theoretically and experimentally that the sensitivity can be so high that such systems could be used to detect the cosmic microwave background or be used for studying the temperature in the upper atmosphere [Optica (2018)]({{< ref "../publication/santamaria-botello-sensitivity-2018" >}}).
 
 We have recently demonstrated the nonlinear optical upconversion of multiple THz channels at frequencies of interest for atmospheric gas monitoring. [Optics Express (2025)](../../publication/suresh-multichannel-2025)
+
+<!-- Publications tagged "radiometer" (topic tags: data/news_tags.yaml; set per paper in
+     content/publication/<key>/index.md or as a tag in Zotero). Options:
+     count="10" (0 = all, default) | view="citation" (default), "card" or "date-title-summary" |
+     sort="newest" or "oldest" | featured="first" or "only" | title="Publications" (title="" for none).
+     To show the publications below the news, move this shortcode under the news one. -->
+{{< pubs tag="radiometer" >}}
+
+<!-- News posts tagged "radiometer" (tags: data/news_tags.yaml). Options:
+     count="6" (0 = all) | view="list" or "cards" | columns="2" | title="Related news" (title="" for none).
+     Nothing is shown while no post carries the tag. -->
+{{< news tag="radiometer" count="6" view="list" >}}

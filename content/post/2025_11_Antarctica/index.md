@@ -8,7 +8,7 @@ image:
   focal_point: ''
   preview_only: true
 summary: Harald helps and learns in **Antarctica**  ...
-tags: []
+tags: [group, radiometer]
 title: Harald helps research on Sea Ice Physics in Antarctica
 ---
 

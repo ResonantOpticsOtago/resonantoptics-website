@@ -7,7 +7,7 @@ image:
   caption: ''
   focal_point: ''
   preview_only: true
-tags: []
+tags: [funding, transduction]
 title: MBIE Smart Idea funding awarded
 ---
 We have been awarded $999,519 for *Long distance connectivity for superconducting quantum-bits* within the [MBIE Smart Idea](https://www.mbie.govt.nz/science-and-technology/science-and-innovation/funding-information-and-opportunities/investment-funds/endeavour-fund/) scheme!

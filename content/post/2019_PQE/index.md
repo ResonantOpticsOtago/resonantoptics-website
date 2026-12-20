@@ -9,8 +9,7 @@ image:
   preview_only: true
 summary: Harald organised a session on *Lithium Niobate Resonators* at this years
   Physics of Quantum Electronics Conference ...
-tags:
-- PQE
+tags: [conferences]
 title: PQE2019
 ---
 Harald organised a session on "Lithium Niobate Resonators" at this years [Physics of Quantum Electronics Conference](https://www.pqeconference.com/pqe2019/index.html) in Snowbird, Utah. Invited speakers are:

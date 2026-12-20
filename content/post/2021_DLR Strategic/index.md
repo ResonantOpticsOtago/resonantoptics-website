@@ -9,7 +9,7 @@ image:
   preview_only: true
 summary: Our team has been awarded $75,000 to study  *Long term quantum memories in
   satellite quantum communications networks* ...
-tags: []
+tags: [funding]
 title: '2021 Catalyst: Strategic NZ - DLR Joint research program '
 ---
 {{< figure src="featured.png" title="" >}}

@@ -8,7 +8,7 @@ image:
   focal_point: ''
   preview_only: true
 summary: We hit the cover on **Advanced Quantum Technologies** ...
-tags: []
+tags: [publications, transduction]
 title: Review on Coherent Conversion Between Microwave and Optical Photons in Advanced
   Quantum Technologies
 ---

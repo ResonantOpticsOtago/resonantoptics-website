@@ -9,8 +9,7 @@ image:
   preview_only: true
 summary: We are excited that Nick received a full Marsden ...
   ...
-tags:
-- Marsden
+tags: [funding, magnonics]
 title: Marsden Research Award 2024
 ---
 {{< figure src="featured.png" title="" >}}

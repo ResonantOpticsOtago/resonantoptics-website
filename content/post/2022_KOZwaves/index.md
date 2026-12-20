@@ -9,8 +9,7 @@ image:
   preview_only: true
 summary: "Harald gives a presentation online on *Waves and nonlinear wave mixing \v\
   in high quality optical resonators* at KOZwaveinar ..."
-tags:
-- talks
+tags: [conferences]
 title: Presentation at KOZwavinar
 ---
 Harald gives a presentation online on *Waves and nonlinear wave mixing in high quality optical resonators* at this years [KOZwavinar](https://kozwaves.github.io/KOZWavinar/).

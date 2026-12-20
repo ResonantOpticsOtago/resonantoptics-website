@@ -1,0 +1,17 @@
+schema: hugoblox/author/v1
+slug: luc-hackner
+name:
+  display: Luc Hackner
+  given: Luc
+  family: Hackner
+role: MSc Student
+bio: Luc Hackner was a MSc Student in the Physics Department of the University of Otago from 2025 to 2026, working on magnons.
+affiliations:
+- name: Department of Physics, University of Otago
+links: []
+interests:
+- Resonant Optics
+- Magnons
+education: []
+user_groups:
+- Alumni

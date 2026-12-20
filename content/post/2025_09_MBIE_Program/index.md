@@ -8,7 +8,7 @@ image:
   focal_point: ''
   preview_only: true
 summary: $10.5M for MBIE Endeavour Program **space-based climate monitoring with next generation photonics**  ...
-tags: []
+tags: [funding, radiometer]
 title: $10.5M for space-based climate monitoring with next generation photonics
 ---
 

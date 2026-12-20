@@ -9,8 +9,7 @@ image:
   preview_only: true
 summary: 'Successful WE-Heraeus Seminar #749 *Photonic Links for Quantum Technology
   Platforms*  ...'
-tags:
-- WE-Heraeus
+tags: [conferences, transduction]
 title: 'Successful WE-Heraeus Seminar #749'
 ---
 {{< figure src="MeetAnyway.png" >}}

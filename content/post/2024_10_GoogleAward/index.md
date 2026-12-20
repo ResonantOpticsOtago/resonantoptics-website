@@ -9,8 +9,7 @@ image:
   preview_only: true
 summary: We are excited to receive a Google Research Award 
   ...
-tags:
-- Google
+tags: [funding, transduction]
 title: Google Research Award 2024
 ---
 {{< figure src="featured.png" title="" >}}

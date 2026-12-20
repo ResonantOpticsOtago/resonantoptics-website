@@ -1,0 +1,6 @@
+# Mark news posts as editable in the preview (see params.yaml in this folder).
+cascade:
+  - target:
+      path: /post/**
+      kind: page
+    editable: true

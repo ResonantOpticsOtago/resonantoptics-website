@@ -25,3 +25,15 @@ THz radiation is the wavelength domain between radio waves and optics with frequ
 We now teamed up Dr Dominik Vogt from the Dodd-Walls Centre in Auckland and investigated prism coupling in the THz regime [Optics Letters (2018)](../../publication/vogt-prism-2018). We could also show that our [theoretical predictions](../../publication/foreman-dielectric-2016) that whispering gallery modes can experience a *blue shift* in their frequency if a dielectric substrate is brought into close proximity [Optics Letters (2019)](../../publication/vogt-anomalous-2019).
 
 We also used single-point diamond turning to fabricate a gallium arsenide resonator with a quality factor of 1.4k at 300 GHz that has potential as a component in THz nonlinear optics [Optics Express (2023)](../../publication/suresh-gallium-2023).
+
+<!-- Publications tagged "thz" (topic tags: data/news_tags.yaml; set per paper in
+     content/publication/<key>/index.md or as a tag in Zotero). Options:
+     count="10" (0 = all, default) | view="citation" (default), "card" or "date-title-summary" |
+     sort="newest" or "oldest" | featured="first" or "only" | title="Publications" (title="" for none).
+     To show the publications below the news, move this shortcode under the news one. -->
+{{< pubs tag="thz" >}}
+
+<!-- News posts tagged "thz" (tags: data/news_tags.yaml). Options:
+     count="6" (0 = all) | view="list" or "cards" | columns="2" | title="Related news" (title="" for none).
+     Nothing is shown while no post carries the tag. -->
+{{< news tag="thz" count="6" view="list" >}}

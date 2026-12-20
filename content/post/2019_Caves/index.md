@@ -9,7 +9,7 @@ image:
   preview_only: false
 summary: We have helped the archaeologist Leslie van Gelder to experience prehistoric
   cave in (artificial) flickering candle light ...
-tags: []
+tags: [outreach]
 title: Quantum Physicists shining new light on Cave Art
 ---
  * Featured on [Radio New Zealand](https://www.rnz.co.nz/national/programmes/afternoons/audio/2018695345/day-of-light-quantum-physics-and-ancient-cave-art)
