@@ -27,7 +27,6 @@ hugo server --buildDrafts         # http://localhost:1313, rebuilds on every sav
 python3 scripts/check_posts.py && python3 scripts/check_people.py   # needs: pip install pyyaml
 ```
 
-Theme: [HugoBlox Kit](https://hugoblox.com) (MIT licence, see LICENSE.md). Fonts: Lora,
-Source Serif 4 and Source Code Pro (SIL Open Font License, see docs/font-licences/).
+Theme: [HugoBlox Kit](https://hugoblox.com) (MIT licence, see LICENSE.md).
 Content © Resonant Optics group, licensed CC BY-NC-ND 4.0 as stated in the
 site footer.

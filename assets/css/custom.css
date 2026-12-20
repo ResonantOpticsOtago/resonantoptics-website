@@ -47,3 +47,12 @@ html.dark .pubs-list .hb-attachment-link {
 .pubs-list .hb-attachment-link:hover {
   text-decoration: none;
 }
+
+/* 4. Overall text size. Everything on the site (text, headings, spacing)
+      scales with this one value. 100% is the theme's size: 16 px for small
+      print and cards, 20 px for the text of news and project pages. To
+      enlarge everything, remove the comment marks around ONE of the rules:
+
+html { font-size: 106.25%; }   (about 6 % larger: 17 px / 21 px)
+html { font-size: 112.5%; }    (about 12 % larger: 18 px / 22.5 px)
+*/

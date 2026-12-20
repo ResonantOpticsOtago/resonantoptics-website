@@ -33,7 +33,6 @@ content/people/, contact/, tour/   landing pages built from blocks
 data/authors/        one YAML file per person: the profile data             <- people
 data/news_tags.yaml  the fixed list of tags for news and publications
 assets/media/        pictures used by blocks; assets/media/authors/ = profile photos
-assets/dist/font/    the three web fonts, self-hosted (section 9)
 assets/css/custom.css  our own style additions
 layouts/             our own blocks, views and shortcodes (section 8)
 static/apps/         stand-alone HTML pages (the billiard demonstration)
@@ -232,26 +231,28 @@ Things that bit us, worth knowing before changing templates:
 
 ## 9. Fonts
 
-The site uses the Kit's "academic" font pack (`typography.pack` in
-`config/_default/params.yaml`): Lora for headings, Source Serif 4 for text,
-Source Code Pro for code. The three files are in `assets/dist/font/` and are
-served by our own server. The Kit looks there first and falls back to Google
-Fonts only for a font it does not find, so:
+The site uses the Kit's font pack `system` (`typography.pack` in
+`config/_default/params.yaml`): the sans-serif font of the visitor's own
+device, as on the pre-2026 site. Nothing is downloaded and no request goes to
+a third party. The overall text size is one line in `assets/css/custom.css`
+(rule 4).
 
-- keep the file names (`Lora.var.woff2`, `SourceSerif4.var.woff2`,
-  `SourceCodePro.var.woff2`): the name before the first dot is how the Kit
-  matches a file to a font, and `.var.` marks a variable font;
-- after changing the font pack, check the page source for
-  `fonts.googleapis.com`. If it appears, add the new fonts to
-  `assets/dist/font/` in the same way, or use the pack `system`.
+Every other pack ("academic", "modern", …) names web fonts. The Kit first
+looks for them in `assets/dist/font/` and loads from **Google Fonts** whatever
+it does not find there. To use such a pack without third-party requests:
 
-The fonts are the complete, unmodified files from the Google Fonts source
-repository, only compressed to WOFF2. All three are under the SIL Open Font
-License; the licence texts are in `docs/font-licences/`.
+- put the font files into `assets/dist/font/`, named after the font without
+  spaces, e.g. `Lora.var.woff2`, `SourceSerif4.var.woff2` (the name before the
+  first dot is how the Kit matches a file to a font; `.var.` marks a variable
+  font), and keep the licence texts in `docs/`;
+- afterwards check the page source for `fonts.googleapis.com`.
+
+Change set 17 (commit history, December 2026) did exactly this for the
+"academic" pack; the files can be recovered from there.
 
 The university's own typeface (Wickliffe) is licensed to the University only
 and is not publicly available. If Marketing provides web font files, they can
-replace Lora and Source Serif 4 by a font pack of our own.
+be used through a font pack of our own.
 
 ## 10. People
 

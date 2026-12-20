@@ -17,7 +17,15 @@ hugoblox:
       secondary: ""
       neutral: ""
   typography:
-    pack: "academic"
+    # Fonts. "system" = the sans-serif font of the visitor's own device (San
+    # Francisco on Apple, Segoe UI on Windows, Roboto on Android), as on the
+    # pre-2026 site: nothing to download, no third-party request.
+    # Alternatives: "academic" (serif: Lora + Source Serif 4), "modern" (Inter),
+    # "humanist", "geometric", "editorial", "developer". All except "system"
+    # load their fonts from Google unless the font files are put into
+    # assets/dist/font/ (docs/MAINTAINERS.md, section 9).
+    # Text size: see "4." in assets/css/custom.css.
+    pack: "system"
   layout:
     radius: "md"
     spacing: "spacious"
