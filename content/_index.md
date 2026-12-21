@@ -5,7 +5,10 @@ type: landing
 
 # Home page: a list of blocks (sections). Block reference: https://hugoblox.com/blocks/
 sections:
-  - block: markdown
+  # `split` = headline on the left, content on the right (our own block, options
+  # in layouts/_partials/hbx/blocks/split/block.html). To go back to a headline
+  # above the content for one section, add under its `design:`  layout: stacked
+  - block: split
     content:
       title: About us
       subtitle: Resonant Optics
@@ -18,81 +21,109 @@ sections:
 
         One of the central interests currently is to use these resonators to enhance the optical field in order to stimulate strong nonlinear interactions. These interactions can lead to the generation of new colours of light (e.g. through second harmonic generation) or to the mixing of two different frequencies (e.g. sum-frequency generation). We use these effects to generate optical frequency combs and to coherently convert microwave and THz radiation into the optical domain. Such conversion will be necessary for connecting future superconducting quantum computers as well as novel airborne microwave detectors for mapping the cosmic microwave background and measuring temperature in the atmosphere. In other works we study third harmonic generation and selective coupling as well as some sensing. [Some of our Projects are described here](#projects)
     design:
-      columns: '2'
+      layout: split               # split | stacked
+      title_width: 4              # 3 | 4 | 5 (twelfths of the width for the headline column)
 
-  - block: content-collection
+  - block: split
     id: news
     content:
       title: Latest News
-      count: 5
-      page_type: post
-      filters:
-        folders:
-          - post
-      order: desc
-      archive:
-        enable: true
-        text: All news
+      inner:
+        block: content-collection
+        content:
+          count: 4
+          page_type: post
+          filters:
+            folders:
+              - post
+          order: desc
+          archive:
+            enable: true
+            text: All news
+        design:
+          # Views with a picture: `card-grid` (cards in `columns` per row) or
+          # `card` (the Kit's single wide column). Without picture:
+          # `date-title-summary` (compact list) or `article-grid`.
+          view: card-grid
+          columns: 2                  # 1 | 2 | 3 cards per row (card-grid and article-grid)
+          fill_image: true            # true: image fills the card top; false: image shown whole (letterboxed)
+          show_date: true
+          show_read_time: false
+          show_read_more: false
     design:
-      # Views with a picture: `card-grid` (cards in `columns` per row) or
-      # `card` (the Kit's single wide column). Without picture:
-      # `date-title-summary` (compact list) or `article-grid`.
-      view: card-grid
-      columns: 2                  # 1 | 2 | 3 cards per row (card-grid and article-grid)
-      fill_image: true            # true: image fills the card top; false: image shown whole (letterboxed)
-      show_date: true
-      show_read_time: false
-      show_read_more: false
+      layout: split               # split | stacked
+      title_width: 4              # 3 | 4 | 5
+      sticky: false               # true: the headline stays in view while the section scrolls past
 
-  - block: content-collection
+  - block: split
     id: projects
     content:
       title: Projects
-      count: 6
-      page_type: projects
-      filters:
-        folders:
-          - projects
-      order: desc
+      inner:
+        block: content-collection
+        content:
+          count: 5
+          page_type: projects
+          filters:
+            folders:
+              - projects
+          order: desc
+        design:
+          # `card-grid` = picture cards, `columns` per row; `card` = one wide column.
+          view: card-grid
+          columns: 2                  # 1 | 2 | 3
+          fill_image: true            # true: picture fills the card top; false: whole picture, letterboxed
+          show_date: false
+          show_read_time: false
+          show_read_more: true
     design:
-      # `card-grid` = picture cards, `columns` per row; `card` = one wide column.
-      view: card-grid
-      columns: 2                  # 1 | 2 | 3
-      fill_image: true            # true: picture fills the card top; false: whole picture, letterboxed
-      show_date: false
-      show_read_time: false
-      show_read_more: true
+      layout: split
+      title_width: 4
+      sticky: false
 
-  - block: content-collection
+  - block: split
     id: featured
     content:
       title: Featured Publications
-      count: 5
-      page_type: publication
-      filters:
-        folders:
-          - publication
-        featured_only: true   # publications with `featured: true` in their front matter
+      inner:
+        block: content-collection
+        content:
+          count: 6
+          page_type: publication
+          filters:
+            folders:
+              - publication
+            featured_only: true   # publications with `featured: true` in their front matter
+        design:
+          view: article-grid
+          columns: '2'
+          show_read_time: false
     design:
-      view: article-grid
-      columns: '2'
-      show_read_time: false
+      layout: split
+      title_width: 4
+      sticky: false
 
-  - block: content-collection
+  - block: split
     id: publications
     content:
       title: Recent Publications
-      count: 5
-      page_type: publication
-      filters:
-        folders:
-          - publication
-      archive:
-        enable: true
-        text: All publications
+      inner:
+        block: content-collection
+        content:
+          count: 6
+          page_type: publication
+          filters:
+            folders:
+              - publication
+          archive:
+            enable: true
+            text: All publications
+        design:
+          view: citation
     design:
-      view: citation
-      columns: '2'
+      layout: split
+      title_width: 4
+      sticky: false
 
   - block: cta-card
     content:

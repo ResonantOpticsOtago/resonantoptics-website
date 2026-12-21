@@ -1,0 +1,74 @@
+{{/*
+  Site block "split": a section with its headline in a left column and its
+  content in a right column, as on the pre-2026 site. On phones and narrow
+  windows the headline sits above the content.
+
+  The content is EITHER Markdown text OR another block:
+
+    - block: split
+      content:
+        title: About us
+        subtitle: Resonant Optics          # optional, small line under the title
+        text: |
+          Markdown ...
+
+    - block: split
+      content:
+        title: Latest News
+        inner:                             # any other block, written as usual,
+          block: content-collection        # but without its own `title:`
+          content: { ... }
+          design: { ... }
+      design:
+        layout: split                      # split (default) | stacked (headline above, full width)
+        title_width: 4                     # 3 | 4 (default) | 5: twelfths of the width used by the headline column
+        sticky: false                      # true: the headline stays in view while a long section scrolls past
+*/}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $content := $block.content }}
+{{ if not (reflect.IsMap $content) }}{{ $content = dict }}{{ end }}
+{{ $design := $block.design }}
+{{ if not (reflect.IsMap $design) }}{{ $design = dict }}{{ end }}
+
+{{ $title := "" }}
+{{ with index $content "title" }}{{ $title = printf "%v" . | emojify | $page.RenderString }}{{ end }}
+{{ $subtitle := "" }}
+{{ with index $content "subtitle" }}{{ $subtitle = printf "%v" . | emojify | $page.RenderString }}{{ end }}
+{{ $text := "" }}
+{{ with index $content "text" }}{{ $text = printf "%v" . | emojify | $page.RenderString (dict "display" "block") | safeHTML }}{{ end }}
+{{ $inner := index $content "inner" }}
+
+{{ $stacked := eq (lower (printf "%v" (index $design "layout" | default "split"))) "stacked" }}
+{{ $sticky := partial "functions/coerce_bool" (dict "value" (index $design "sticky") "default" false) }}
+{{ $tw := partial "functions/coerce_int" (dict "value" (index $design "title_width") "default" 4 "min" 3) }}
+{{/* literal class names so that Tailwind finds them */}}
+{{ $left := "lg:col-span-4" }}{{ $right := "lg:col-span-8" }}
+{{ if eq $tw 3 }}{{ $left = "lg:col-span-3" }}{{ $right = "lg:col-span-9" }}{{ end }}
+{{ if ge $tw 5 }}{{ $left = "lg:col-span-5" }}{{ $right = "lg:col-span-7" }}{{ end }}
+{{ if $stacked }}{{ $left = "lg:col-span-12" }}{{ $right = "lg:col-span-12" }}{{ end }}
+
+<div class="mx-auto max-w-7xl px-6 lg:px-8">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-6">
+    <div class="{{ $left }}">
+      <div class="{{ if and $sticky (not $stacked) }}lg:sticky lg:top-24{{ end }}">
+        {{ with $title }}<h2 class="text-3xl font-bold text-gray-900 dark:text-white">{{ . }}</h2>{{ end }}
+        {{ with $subtitle }}<p class="mt-2 text-lg text-gray-500 dark:text-gray-400">{{ . }}</p>{{ end }}
+      </div>
+    </div>
+    <div class="{{ $right }} min-w-0 split-content">
+      {{ with $text }}
+        <div class="prose prose-slate lg:prose-xl dark:prose-invert max-w-none">{{ . }}</div>
+      {{ end }}
+      {{ if reflect.IsMap $inner }}
+        {{ $id := index $inner "block" }}
+        {{ $path := printf "hbx/blocks/%v/block.html" $id }}
+        {{ if templates.Exists (printf "_partials/%s" $path) }}
+          {{ partial $path (dict "wcPage" $page "wcBlock" $inner "wcIdentifier" (printf "%v-inner" .wcIdentifier)) }}
+        {{ else }}
+          {{ errorf "split block on %s: inner block %q not found" $page.File.Path $id }}
+        {{ end }}
+      {{ end }}
+    </div>
+  </div>
+</div>

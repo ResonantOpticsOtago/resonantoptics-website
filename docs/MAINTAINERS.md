@@ -208,6 +208,7 @@ file. Each explains its options in a comment at the top.
 | `_partials/hbx/blocks/people/` | People page: small round photos, name and role, centred rows | `content/people/index.md` |
 | `_partials/hbx/blocks/news-list/` | News page: cards with date badge, type buttons, "Draft" label | `content/post/_index.md` |
 | `_partials/hbx/blocks/publication-list/` | Publications page: search, sort, type and topic buttons | `content/publication/_index.md` |
+| `_partials/hbx/blocks/split/` | headline in a left column, content (text or another block) on the right | `content/_index.md` |
 | `_partials/hbx/blocks/author-details/` | interests and education as simple lists | profile pages |
 | `_partials/views/inline.html` | short inline citation | `cite` shortcode in project texts |
 | `_partials/views/card-grid*.html` | cards in columns | home page, project list, profile pages |

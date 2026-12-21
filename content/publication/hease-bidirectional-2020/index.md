@@ -22,7 +22,7 @@ tags:
 links:
 - name: URL
   url: https://link.aps.org/doi/10.1103/PRXQuantum.1.020315
-featured: true
+featured: false
 ---
 
 <!-- cite views: "inline" = short "Journal (Year)" link (like the old site); "citation" = full APA reference; "card" = card with picture -->
